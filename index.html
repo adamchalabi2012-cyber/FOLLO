@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FOLLO</title>
+  <meta name="theme-color" content="#0a1630">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <style>
+    :root { --bg:#000; --fg:#fff; --blue:#1e6bff; --muted:#8aa0c8; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    main { min-height:100%; display:flex; flex-direction:column; align-items:center;
+      justify-content:center; gap:16px; padding:24px; text-align:center;
+      padding-top:max(24px, env(safe-area-inset-top)); padding-bottom:max(24px, env(safe-area-inset-bottom)); }
+    h1 { margin:0; letter-spacing:2px; }
+    p { margin:0; color:var(--muted); }
+    button { background:var(--blue); color:#fff; border:0; border-radius:12px;
+      padding:12px 28px; font-size:16px; cursor:pointer; }
+    button[hidden] { display:none; }
+    #status { font-size:13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>FOLLO</h1>
+    <p id="status">جارٍ التحميل...</p>
+    <button id="installBtn" hidden>تثبيت التطبيق</button>
+    <!-- ضع محتوى تطبيقك هنا -->
+  </main>
+
+  <script>
+    // ===== الحالة (تعمل فوراً ولا تعتمد على أي شيء خارجي) =====
+    const st = document.getElementById("status");
+    const btn = document.getElementById("installBtn");
+    const upd = () => { st.textContent = navigator.onLine ? "جاهز ✅" : "غير متصل - وضع الأوفلاين"; };
+    window.addEventListener("online", upd);
+    window.addEventListener("offline", upd);
+    upd();
+
+    // ===== Service Worker (على https فقط) =====
+    try {
+      if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+        window.addEventListener("load", () =>
+          navigator.serviceWorker.register("./sw.js").catch((e) => console.warn("SW:", e)));
+      }
+    } catch (e) { console.warn(e); }
+
+    // ===== زر التثبيت =====
+    let deferred;
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; btn.hidden = false; });
+    btn.addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; });
+    window.addEventListener("appinstalled", () => { btn.hidden = true; });
+
+    // ===== Firebase (يُحمَّل منفصلاً؛ فشله لا يوقف التطبيق) =====
+    // انسخ الإعدادات من: Firebase Console > Project settings > Your apps
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "follo-ccb3e.firebaseapp.com",
+      projectId: "follo-ccb3e",
+      storageBucket: "follo-ccb3e.appspot.com",
+      messagingSenderId: "155156693401",
+      appId: "YOUR_APP_ID"
+    };
+    (async () => {
+      if (firebaseConfig.apiKey.indexOf("YOUR_") === 0) return;
+      try {
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+        initializeApp(firebaseConfig);
+      } catch (e) { console.warn("Firebase لم يُحمَّل:", e); }
+    })();
+  </script>
+</body>
+</html>
