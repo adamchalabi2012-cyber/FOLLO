@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#0A0D14" />
+<meta name="apple-mobile-web-app-title" content="FOLLO" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<title>FOLLO</title>
+<style>
+:root{--bg:#0A0D14;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--nav:rgba(16,20,32,.78);--mute:#8089A0;--sub:#B7BDCE;--a1:#2DE2B0;--a2:#8B6CFF;--g:linear-gradient(135deg,#2DE2B0 0%,#4C8DFF 55%,#9B6CFF 100%)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Tajawal',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:#F6F4F2;overflow:hidden;position:fixed;width:100%;height:100%}
+#root{width:100%;height:100%;overflow:hidden}
+.app-container{width:100%;height:100vh;height:100dvh;max-width:480px;margin:0 auto;position:relative;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.app-container::before,.app-container::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;z-index:-1;pointer-events:none;filter:blur(14px)}
+.app-container::before{top:-150px;inset-inline-start:-110px;background:radial-gradient(circle,rgba(76,141,255,.38),transparent 68%)}
+.app-container::after{bottom:-160px;inset-inline-end:-120px;background:radial-gradient(circle,rgba(155,108,255,.30),transparent 68%)}
+.lang-select{background:var(--card);border:1px solid var(--line);color:#F6F4F2;padding:12px 14px;border-radius:14px;cursor:pointer;outline:none;width:100%}
+.input-field{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;color:#F6F4F2;outline:none;transition:border-color .2s,box-shadow .2s}
+.input-field.sm{padding:11px 14px;border-radius:12px}
+.input-field:focus{border-color:var(--a1);box-shadow:0 0 0 4px rgba(45,226,176,.12)}
+.input-field::placeholder{color:var(--mute)}
+.overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#18284a 0%,#0A0D14 70%);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;overflow-y:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.h1{font-size:25px;font-weight:800;letter-spacing:-.3px}
+.sub{color:var(--sub);font-size:13px;margin-bottom:18px;line-height:1.6}
+.btn{background:var(--g);color:#06141A;font-weight:800;border:0;border-radius:16px;padding:14px 20px;font-size:15px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(76,141,255,.7);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{background:var(--card2);color:var(--mute);box-shadow:none;cursor:not-allowed}
+.ico{width:40px;height:40px;border-radius:14px;border:1px solid var(--line2);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.ring{padding:2px;border-radius:50%;background:var(--g);display:flex}
+.bar{height:6px;background:var(--card2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:6px;transition:width .4s}
+.chip{background:rgba(255,200,87,.12);color:#FFCB4D;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.hero{border-radius:26px;padding:18px;margin-bottom:22px;background:linear-gradient(135deg,rgba(45,226,176,.22),rgba(76,141,255,.22) 55%,rgba(155,108,255,.26));border:1px solid var(--line2)}
+.nav{position:absolute;inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:6px;border-radius:28px;background:var(--nav);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:0 20px 40px -12px rgba(0,0,0,.7);z-index:100}
+.nb{flex:1;height:48px;border:0;border-radius:22px;background:none;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:12px;cursor:pointer;transition:flex .25s,background .25s}
+.nb.on{flex:2.3;background:var(--g);color:#06141A}
+.toast{position:absolute;inset-inline:16px;bottom:92px;z-index:120;background:rgba(30,36,54,.95);border:1px solid var(--line2);border-radius:16px;padding:12px 14px;font-size:13px;text-align:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);animation:fadeUp .25s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fade{animation:fadeUp .4s both}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:2px}
+button,input,textarea,select{font-family:inherit}
+input,select,textarea{font-size:16px!important}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useCallback, StrictMode } = React;
+
+const FOLLO_LOGO = "icon-512.png";
+
+// ── أيقونات ──
+const mk = g => ({ size = 16, color, style = {} }) => <span style={{ fontSize: size, lineHeight: 1, color, display: "inline-flex", ...style }}>{g}</span>;
+const Mail = mk("✉️"), Lock = mk("🔒"), ShieldCheck = mk("🛡️"), Instagram = mk("📷"), Coins = mk("🪙"),
+  TrendingUp = mk("📈"), Flag = mk("🚩"), User = mk("👤"), LogOut = mk("🚪"), Camera = mk("📸"), Plus = mk("➕"),
+  Zap = mk("⚡"), Star = mk("⭐"), Crown = mk("👑"), Users = mk("👥"), Settings = mk("⚙️"),
+  AlertTriangle = mk("⚠️"), Gift = mk("🎁"), Eye = mk("👁️"), EyeOff = mk("🙈"), Trash2 = mk("🗑️"), Info = mk("ℹ️");
+
+// ── ثوابت ──
+const SPEED_META = { normal: { cost: 1200, bolts: 1 }, fast: { cost: 2400, bolts: 2 }, ultra: { cost: 3600, bolts: 3 } };
+const SPEED_RANK = { ultra: 3, fast: 2, normal: 1 };
+const ADMIN_EMAIL = "adamchalabi2012@gmail.com";
+const ADMIN_PASSWORD = "adam_2012_7_8";
+const ADMIN_INSTAGRAM = "hac.gaming2012";
+const K_USERS = "follo_users_db", K_CAMPS = "follo_campaigns_db", K_SESSION = "follo_last_session";
+const AV = [["🦁","#FF6B6B","#FFD93D"],["🐺","#4B6CB7","#182848"],["🦊","#F7971E","#FFD200"],["🐼","#0F2027","#2C5364"],["🦄","#C33764","#1D2671"],["🐯","#F857A6","#FF5858"],["🐸","#11998e","#38ef7d"],["🦝","#3A1C71","#D76D77"],["🐻","#8E2DE2","#4A00E0"],["🐵","#ff9966","#ff5e62"],["🦉","#3E5151","#DECBA4"],["🦋","#4776E6","#8E54E9"],["🐬","#00c6ff","#0072ff"],["🦈","#2C3E50","#4CA1AF"],["🦔","#AD5389","#3C1053"],["🦖","#134E5E","#71B280"],["🐲","#614385","#516395"],["🦚","#00B4DB","#0083B0"],["🐦","#ee0979","#ff6a00"],["🦜","#f12711","#f5af19"],["🐧","#373B44","#4286f4"],["🦩","#FF416C","#FF4B2B"],["🐢","#56ab2f","#a8e063"],["🦀","#CB2D3E","#EF473A"],["🐠","#2193b0","#6dd5ed"],["🐳","#0052D4","#6FB1FC"],["🦇","#606c88","#3f4c6b"],["🐨","#bdc3c7","#2c3e50"],["🐘","#757F9A","#D7DDE8"],["🦒","#F09819","#EDDE5D"],["🦘","#c0392b","#e74c3c"],["🐿️","#834d9b","#d04ed6"],["🐝","#F7971E","#FFD200"],["🦂","#870000","#190A05"],["🐞","#ee0979","#ff6a00"],["🦗","#3a6186","#89253e"],["🐍","#1D976C","#93F9B9"],["🦕","#52c234","#061700"],["🐉","#8A2387","#E94057"]];
+
+const LANGS = "ar:العربية,en:English,fr:Français,es:Español,tr:Türkçe,de:Deutsch,it:Italiano,pt:Português,ru:Русский,zh:中文,ja:日本語,ko:한국어,hi:हिन्दी,id:Indonesia,nl:Nederlands,pl:Polski,sv:Svenska,uk:Українська,fa:فارسی,ur:اردو,bn:বাংলা,ta:தமிழ்,th:ไทย,vi:Tiếng Việt,ms:Melayu,he:עברית,el:Ελληνικά,cs:Čeština,ro:Română,hu:Magyar,da:Dansk,fi:Suomi,no:Norsk"
+  .split(",").map(s => { const [code, label] = s.split(":"); return { code, label }; });
+
+const STRINGS = {
+  ar: { dir: "rtl", appName: "FOLLO", tagline: "بادل المتابعات، اربح العملات", useAnotherAccount: "الدخول بحساب آخر", email: "البريد الإلكتروني", password: "كلمة المرور", sendCode: "تسجيل الدخول", loginTab: "تسجيل الدخول", signupTab: "إنشاء حساب", signupNamePlaceholder: "اسمك في التطبيق", confirmPasswordPlaceholder: "تأكيد كلمة المرور",
+    onboardTitle1: "اكسب عملات مقابل متابعتك", onboardBody1: "تابع حسابات أعضاء آخرين على انستقرام وأكّد المتابعة لتربح 10 عملات.", onboardTitle2: "روّج لحسابك بسرعتك", onboardBody2: "اختر عدد المتابعين والسرعة التي تناسبك.", onboardTitle3: "حماية عادلة بالشكاوى", onboardBody3: "لو ادّعى أحدهم أنه تابعك ولم يفعل، أبلغ عنه وخذ رصيده.", skip: "تخطي", next: "التالي", start: "ابدأ الآن",
+    followGateTitle: "خطوة أخيرة", followGateBody: "يجب عليك متابعة حساب FOLLO الرسمي على انستقرام للدخول", openInstagram: "فتح حساب انستقرام", confirmFollow: "لقد تابعت الحساب ✓ - ادخل الآن", backToHome: "رجوع", followWarning: "تنبيه: عدم المتابعة يمنعك من استخدام التطبيق.", igHandlePlaceholder: "اسم المستخدم بدون @", igHandleInvalid: "اسم المستخدم غير صالح (1-30 حرف، أرقام وحروف ونقاط و_).", igCheckNote: "ملاحظة: نتحقق من صيغة الاسم فقط حالياً.",
+    navEarn: "كسب", navPromote: "ترويج", navComplaints: "شكاوى", navProfile: "حسابي", navAdmin: "الإدارة", unlimited: "غير محدود",
+    earnTitle: "كسب العملات", earnSub: "أكّد متابعتك لهذه الحسابات واربح عملات فورية", reward: "+10 عملات", confirmBtn: "تأكيد المتابعة", confirmed: "تم التأكيد ✓", emptyEarn: "لا توجد حملات حالياً. عد لاحقاً!", of: "من", followers: "متابع",
+    promoteTitle: "الترويج لحسابك", promoteSub: "اختر السرعة وعدد المتابعين", speedNormal: "عادية", speedFast: "سريعة", speedUltra: "فائقة السرعة", speedNormalDesc: "كل 100 متابع = 1200 عملة", speedFastDesc: "أولوية أعلى — 2400 عملة", speedUltraDesc: "أعلى القائمة دائماً — 3600 عملة", yourHandle: "اسم حسابك على انستقرام", followerCount: "عدد المتابعين المطلوب", totalCost: "التكلفة الإجمالية", submitPromote: "بدء الترويج", notEnoughCoins: "رصيدك غير كافٍ", promoteSuccess: "تم إطلاق حملتك بنجاح!",
+    complaintsTitle: "الشكاوى", complaintsSub: "راجع من أكّد متابعتك", noOwnCampaign: "لم تنشئ أي حملة بعد", noOwnCampaignBody: "أنشئ حملة من تبويب الترويج أولاً.", legitBtn: "نعم، تابعني", reportBtn: "إبلاغ عنه", verifiedTag: "موثّق ✓", reportedTag: "خُصمت منه 100 عملة", lockedTag: "🔒 محظور نهائياً", reportToast: "تم خصم 100 عملة (المحاولة {n} من 3)", verifyToast: "تم رفع تقييمه",
+    profileTitle: "حسابي", avatarPresetsTitle: "أو اختر صورة جاهزة", yourStars: "تقييمك", lifetimeCoins: "إجمالي ما ربحته", switchAccount: "إضافة / تبديل حساب", logout: "تسجيل الخروج", accountSettings: "بيانات الحساب", saveChanges: "حفظ التغييرات", savedToast: "تم حفظ التغييرات", newPasswordPlaceholder: "كلمة مرور جديدة (اتركها فارغة لعدم التغيير)", language: "اللغة", adminBadge: "أدمن FOLLO",
+    adminTitle: "لوحة الإدارة", roleMember: "عضو", roleAdmin: "أدمن", giftCoins: "منح", giftAmountPlaceholder: "عدد العملات", giftToast: "تم منح العملات", deleteConfirm: "سيتم حذف حساب {name} نهائياً. متأكد؟", deleteToast: "تم حذف الحساب", autoDeleteToast: "بلغ {name} 3 إنذارات — تم حذف حسابه", addMemberTitle: "إضافة عضو جديد", namePlaceholder: "اسم العضو", handlePlaceholder: "اسم حسابه على انستقرام", addBtn: "إضافة", addToast: "تمت الإضافة", noMembers: "لا يوجد أعضاء بعد.", resetData: "إعادة ضبط كل البيانات", resetConfirm: "سيتم حذف كل الحسابات والحملات. متأكد؟" },
+  en: { dir: "ltr", appName: "FOLLO", tagline: "Trade follows, earn coins", useAnotherAccount: "Use another account", email: "Email", password: "Password", sendCode: "Log in", loginTab: "Log in", signupTab: "Sign up", signupNamePlaceholder: "Your name", confirmPasswordPlaceholder: "Confirm password",
+    onboardTitle1: "Earn coins for following", onboardBody1: "Follow members and confirm to earn 10 coins each.", onboardTitle2: "Promote at your speed", onboardBody2: "Choose follower count and speed.", onboardTitle3: "Fair protection", onboardBody3: "Report fake followers and take their coins.", skip: "Skip", next: "Next", start: "Get started",
+    followGateTitle: "One last step", followGateBody: "Follow FOLLO's official Instagram to enter", openInstagram: "Open Instagram", confirmFollow: "I followed ✓ - Enter", backToHome: "Back", followWarning: "Not following = permanently blocked.", igHandlePlaceholder: "Username without @", igHandleInvalid: "Invalid username (1-30 chars, letters/numbers/._).", igCheckNote: "Note: format validation only.",
+    navEarn: "Earn", navPromote: "Promote", navComplaints: "Reports", navProfile: "Profile", navAdmin: "Admin", unlimited: "Unlimited",
+    earnTitle: "Earn Coins", earnSub: "Confirm follows for instant coins", reward: "+10 coins", confirmBtn: "Confirm follow", confirmed: "Confirmed ✓", emptyEarn: "No campaigns. Check back!", of: "of", followers: "followers",
+    promoteTitle: "Promote account", promoteSub: "Choose speed and count", speedNormal: "Normal", speedFast: "Fast", speedUltra: "Ultra", speedNormalDesc: "100 followers = 1200 coins", speedFastDesc: "Higher priority — 2400 coins", speedUltraDesc: "Always top — 3600 coins", yourHandle: "Instagram username", followerCount: "Followers needed", totalCost: "Total cost", submitPromote: "Launch", notEnoughCoins: "Not enough coins", promoteSuccess: "Campaign launched!",
+    complaintsTitle: "Reports", complaintsSub: "Review confirmers", noOwnCampaign: "No campaigns yet", noOwnCampaignBody: "Create from Promote tab first.", legitBtn: "Yes, followed", reportBtn: "Report", verifiedTag: "Verified ✓", reportedTag: "100 coins deducted", lockedTag: "🔒 Banned", reportToast: "100 coins deducted (try {n}/3)", verifyToast: "Rating raised",
+    profileTitle: "Profile", avatarPresetsTitle: "Pick avatar", yourStars: "Rating", lifetimeCoins: "Lifetime earned", switchAccount: "Switch account", logout: "Logout", accountSettings: "Account", saveChanges: "Save", savedToast: "Saved", newPasswordPlaceholder: "New password (leave blank to keep)", language: "Language", adminBadge: "FOLLO Admin",
+    adminTitle: "Admin", roleMember: "Member", roleAdmin: "Admin", giftCoins: "Gift", giftAmountPlaceholder: "Amount", giftToast: "Gifted", deleteConfirm: "Delete {name}?", deleteToast: "Deleted", autoDeleteToast: "{name} reached 3 — deleted", addMemberTitle: "Add member", namePlaceholder: "Name", handlePlaceholder: "Instagram", addBtn: "Add", addToast: "Added", noMembers: "No members.", resetData: "Reset data", resetConfirm: "Delete all data?" }
+};
+LANGS.forEach(({ code }) => { if (!STRINGS[code]) STRINGS[code] = { ...STRINGS.en, dir: ["fa", "ur", "he"].includes(code) ? "rtl" : "ltr" }; });
+
+// ── مساعدات ──
+const ls = {
+  get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del: k => { try { localStorage.removeItem(k); } catch {} }
+};
+function isValidIG(h) {
+  const s = (h || "").replace(/^@/, "").trim();
+  return s.length >= 1 && s.length <= 30 && /^[a-zA-Z0-9._]+$/.test(s) && !s.startsWith(".") && !s.endsWith(".") && !s.includes("..");
+}
+const openIG = h => window.open(`https://instagram.com/${h}`, "_blank");
+function resizeImg(file, cb) {
+  const r = new FileReader();
+  r.onload = e => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = 256;
+      const s = Math.min(im.width, im.height);
+      c.getContext("2d").drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 256, 256);
+      cb(c.toDataURL("image/jpeg", 0.8));
+    };
+    im.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+// ── مكوّنات عامة ──
+const Shell = ({ dir, children }) => <div className="app-container" dir={dir}>{children}</div>;
+const GradBtn = ({ children, disabled, style, ...r }) => <button className="btn" disabled={disabled} style={style} {...r}>{children}</button>;
+function Logo({ size = 120, glow, round }) {
+  const g = size * 0.3;
+  return (
+    <div style={{ width: size, height: size, borderRadius: round ? "50%" : size * 0.22, overflow: "hidden", flexShrink: 0, background: "var(--bg)", boxShadow: glow ? `0 0 ${g * 1.5}px ${g * 0.6}px rgba(30,120,255,.65)` : "none" }}>
+      <img src={FOLLO_LOGO} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+    </div>
+  );
+}
+function AvatarView({ avatar, size = 84, fontSize }) {
+  if (avatar?.startsWith("preset:")) {
+    const [e, a, b] = AV[parseInt(avatar.slice(7), 10) % AV.length];
+    return <div style={{ width: size, height: size, borderRadius: "50%", background: `linear-gradient(135deg,${a},${b})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: fontSize || size * 0.5 }}>{e}</div>;
+  }
+  if (avatar) return <div style={{ width: size, height: size, borderRadius: "50%", background: `url("${avatar}") center/cover` }} />;
+  return <Logo size={size} round />;
+}
+function CoinPill({ value, small }) {
+  const v = value == null || value === Infinity ? "∞" : value;
+  return <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "rgba(255,200,87,.12)", border: "1px solid rgba(255,200,87,.35)", borderRadius: 999, padding: small ? "4px 10px" : "7px 14px", fontFamily: "'JetBrains Mono',monospace" }}><Coins size={small ? 14 : 17} color="#FFCB4D" /><span style={{ color: "#FFCB4D", fontWeight: 700, fontSize: small ? 13 : 15 }}>{v}</span></div>;
+}
+const Bolts = ({ n }) => <div style={{ display: "flex", gap: 2 }}>{[1, 2, 3].map(i => <Zap key={i} size={13} color={i <= n ? "var(--a2)" : "var(--line2)"} />)}</div>;
+const Empty = ({ icon, text, sub }) => (
+  <div className="card" style={{ textAlign: "center", padding: "46px 20px", borderStyle: "dashed" }}>
+    <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>{icon}</div>
+    <div style={{ fontWeight: 700, fontSize: 14, marginBottom: sub ? 6 : 0 }}>{text}</div>
+    {sub && <div style={{ color: "var(--mute)", fontSize: 12, lineHeight: 1.7 }}>{sub}</div>}
+  </div>
+);
+const StatCard = ({ label, value }) => <div className="card" style={{ flex: 1, padding: 14, textAlign: "center" }}><div style={{ fontSize: 20, fontWeight: 800, marginBottom: 4 }}>{value}</div><div style={{ color: "var(--mute)", fontSize: 11 }}>{label}</div></div>;
+const MenuRow = ({ icon, label, onClick, danger }) => <button onClick={onClick} style={{ width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "14px 4px", background: "none", border: "none", borderBottom: "1px solid var(--card2)", color: danger ? "#FF5C5C" : "#F6F4F2", fontSize: 14, fontWeight: 600, cursor: "pointer", textAlign: "start" }}>{icon}{label}</button>;
+
+function PassInput({ value, onChange, placeholder, onEnter, icon, style }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div style={{ position: "relative" }}>
+      {icon}
+      <input type={show ? "text" : "password"} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className="input-field" style={{ paddingInlineEnd: 44, ...style }} onKeyDown={e => e.key === "Enter" && onEnter && onEnter()} />
+      <button type="button" onClick={() => setShow(v => !v)} style={{ position: "absolute", top: "50%", transform: "translateY(-50%)", insetInlineEnd: 12, background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--mute)" }}>{show ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+    </div>
+  );
+}
+
+// ── شاشات الدخول ──
+function Splash({ t, onAnother }) {
+  return (
+    <Shell dir={t.dir}>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "radial-gradient(circle at 50% 35%,#16233A 0%,var(--bg) 70%)" }}>
+        <Logo size={160} glow />
+        <div style={{ color: "var(--mute)", fontSize: 13, marginTop: 20, fontFamily: "'JetBrains Mono',monospace" }}>exchange · grow · verify</div>
+        <button onClick={onAnother} style={{ marginTop: 40, background: "none", border: "none", color: "#4B5A7A", fontSize: 12, cursor: "pointer", textDecoration: "underline" }}>{t.useAnotherAccount}</button>
+      </div>
+    </Shell>
+  );
+}
+
+function FollowGate({ t, onOpen, onConfirm, onBack }) {
+  const w = { borderRadius: 12, padding: "16px 30px", fontSize: 15, fontWeight: 700, cursor: "pointer", marginBottom: 12, width: "100%", maxWidth: 400 };
+  return (
+    <div className="overlay" dir={t.dir}>
+      <Logo size={130} glow />
+      <h2 style={{ color: "#fff", fontSize: 22, margin: "20px 0 10px", textAlign: "center" }}>{t.followGateTitle}</h2>
+      <p style={{ color: "var(--sub)", textAlign: "center", marginBottom: 25, lineHeight: 1.7, maxWidth: 400 }}>{t.followGateBody}<br /><span style={{ color: "#38b6ff", fontWeight: "bold", fontSize: 17 }}>@{ADMIN_INSTAGRAM}</span></p>
+      <button onClick={onOpen} style={{ ...w, background: "linear-gradient(135deg,#00d4ff,#1a6fe8)", border: "none", color: "#fff" }}>📷 {t.openInstagram}</button>
+      <button onClick={onConfirm} style={{ ...w, background: "linear-gradient(135deg,var(--a1),var(--a2))", border: "none", color: "#fff" }}>{t.confirmFollow}</button>
+      <button onClick={onBack} style={{ ...w, background: "transparent", border: "1px solid var(--mute)", color: "var(--sub)", padding: "12px 30px", fontSize: 14, fontWeight: 600, marginBottom: 20 }}>{t.dir === "rtl" ? "→" : "←"} {t.backToHome}</button>
+      <p style={{ color: "#FF5C5C", fontSize: 12, textAlign: "center", maxWidth: 400 }}>{t.followWarning}</p>
+    </div>
+  );
+}
+
+function Login({ t, lang, mode, setMode, form, setForm, su, setSu, err, setErr, onLogin, onSignup, onReset }) {
+  const F = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  const S = (k, v) => setSu(s => ({ ...s, [k]: v }));
+  const ic = { position: "absolute", top: "50%", transform: "translateY(-50%)", insetInlineStart: 14 };
+  return (
+    <Shell dir={t.dir}>
+      <div style={{ display: "flex", flexDirection: "column", height: "100%", overflowY: "auto" }}>
+        <div style={{ textAlign: "center", padding: "44px 28px 24px", display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <Logo size={130} glow />
+          <div style={{ marginTop: 16, fontSize: 13, color: "var(--mute)" }}>{t.tagline}</div>
+        </div>
+        <div style={{ padding: "0 28px 28px" }}>
+          <div style={{ display: "flex", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 12, padding: 4, marginBottom: 22 }}>
+            {["login", "signup"].map(m => (
+              <button key={m} onClick={() => { setMode(m); setErr(""); }} style={{ flex: 1, padding: 10, borderRadius: 9, border: "none", cursor: "pointer", background: mode === m ? "var(--g)" : "transparent", color: mode === m ? "var(--bg)" : "var(--sub)", fontWeight: 700, fontSize: 13 }}>{m === "login" ? t.loginTab : t.signupTab}</button>
+            ))}
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            {mode === "login" ? (
+              <>
+                <div style={{ position: "relative" }}>
+                  <Mail size={18} color="var(--mute)" style={ic} />
+                  <input value={form.email} onChange={e => F("email", e.target.value)} placeholder={t.email} className="input-field" style={{ paddingInlineStart: 44 }} onKeyDown={e => e.key === "Enter" && onLogin()} />
+                </div>
+                <PassInput value={form.password} onChange={v => F("password", v)} placeholder={t.password} onEnter={onLogin} icon={<Lock size={18} color="var(--mute)" style={ic} />} style={{ paddingInlineStart: 44 }} />
+                {err && <div style={{ color: "#FF5C5C", fontSize: 13 }}>{err}</div>}
+                <GradBtn onClick={onLogin} style={{ marginTop: 8 }}>{t.sendCode}</GradBtn>
+              </>
+            ) : (
+              <>
+                <input value={su.name} onChange={e => S("name", e.target.value)} placeholder={t.signupNamePlaceholder} className="input-field" />
+                <input value={su.email} onChange={e => S("email", e.target.value)} placeholder={t.email} type="email" className="input-field" />
+                <PassInput value={su.pass} onChange={v => S("pass", v)} placeholder={t.password} />
+                <PassInput value={su.confirm} onChange={v => S("confirm", v)} placeholder={t.confirmPasswordPlaceholder} />
+                <input value={su.ig} onChange={e => S("ig", e.target.value)} placeholder={t.igHandlePlaceholder} className="input-field" />
+                <div style={{ background: "rgba(56,182,255,.08)", border: "1px solid rgba(56,182,255,.2)", borderRadius: 10, padding: "8px 12px", fontSize: 11, color: "var(--sub)", display: "flex", gap: 6 }}>
+                  <Info size={13} style={{ flexShrink: 0, marginTop: 2 }} /><span>{t.igCheckNote}</span>
+                </div>
+                {err && <div style={{ color: "#FF5C5C", fontSize: 13 }}>{err}</div>}
+                <GradBtn onClick={onSignup} style={{ marginTop: 8 }}>{t.signupTab}</GradBtn>
+              </>
+            )}
+          </div>
+          <div style={{ textAlign: "center", color: "var(--mute)", fontSize: 12, paddingTop: 24 }}>
+            FOLLO © 2026
+            <div><button onClick={onReset} style={{ background: "none", border: "none", color: "var(--mute)", fontSize: 11, marginTop: 10, cursor: "pointer", textDecoration: "underline" }}>{lang === "ar" ? "إعادة ضبط البيانات" : "Reset data"}</button></div>
+          </div>
+        </div>
+      </div>
+    </Shell>
+  );
+}
+
+function Onboarding({ t, idx, setIdx, onDone }) {
+  const slides = [
+    { icon: <Coins size={30} color="#15121A" />, title: t.onboardTitle1, body: t.onboardBody1 },
+    { icon: <TrendingUp size={30} color="#15121A" />, title: t.onboardTitle2, body: t.onboardBody2 },
+    { icon: <ShieldCheck size={30} color="#15121A" />, title: t.onboardTitle3, body: t.onboardBody3 }
+  ];
+  const s = slides[idx];
+  return (
+    <Shell dir={t.dir}>
+      <div style={{ padding: "48px 28px 28px", height: "100%", display: "flex", flexDirection: "column" }}>
+        <div style={{ textAlign: "end" }}><button onClick={onDone} style={{ background: "none", border: "none", color: "var(--mute)", fontSize: 13, cursor: "pointer" }}>{t.skip}</button></div>
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
+          <div style={{ width: 76, height: 76, borderRadius: 22, background: "linear-gradient(135deg,var(--a1),var(--a2))", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 24 }}>{s.icon}</div>
+          <div style={{ fontSize: 21, fontWeight: 700, marginBottom: 10, maxWidth: 280 }}>{s.title}</div>
+          <div style={{ color: "var(--sub)", fontSize: 14, lineHeight: 1.7, maxWidth: 300 }}>{s.body}</div>
+        </div>
+        <div style={{ display: "flex", justifyContent: "center", gap: 6, marginBottom: 22 }}>
+          {slides.map((_, i) => <div key={i} style={{ width: i === idx ? 22 : 7, height: 7, borderRadius: 4, background: i === idx ? "var(--a1)" : "var(--line)", transition: "all .2s" }} />)}
+        </div>
+        <GradBtn onClick={() => idx < 2 ? setIdx(idx + 1) : onDone()}>{idx < 2 ? t.next : t.start}</GradBtn>
+      </div>
+    </Shell>
+  );
+}
+
+// ── تبويبات ──
+function EarnTab({ t, earnList, user, confirmFollow }) {
+  const done = id => (user.confirmedCampaigns || []).includes(id);
+  return (
+    <div>
+      <div className="h1" style={{ marginBottom: 2 }}>{t.earnTitle}</div>
+      <div className="sub">{t.earnSub}</div>
+      {earnList.length === 0 && <Empty icon={<Users size={26} color="#8089A0" />} text={t.emptyEarn} />}
+      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        {earnList.map((c, i) => (
+          <div key={c.id} className="card fade" style={{ padding: 16, animationDelay: i * 50 + "ms" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
+              <div className="ring"><Logo size={44} round /></div>
+              <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontWeight: 800, fontSize: 15 }}>@{c.handle}</div><div style={{ color: "var(--mute)", fontSize: 12 }}>{c.confirmers.length} {t.of} {c.target} {t.followers}</div></div>
+              <button className="ico" onClick={() => openIG(c.handle)} aria-label={t.openInstagram}><Instagram size={18} /></button>
+            </div>
+            <div className="bar"><i style={{ width: `${Math.min(100, (c.confirmers.length / c.target) * 100)}%` }} /></div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "12px 0 14px" }}><Bolts n={SPEED_META[c.speed].bolts} /><span className="chip">{t.reward}</span></div>
+            <GradBtn onClick={() => confirmFollow(c.id)} disabled={done(c.id)} style={{ width: "100%" }}>{done(c.id) ? t.confirmed : t.confirmBtn}</GradBtn>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PromoteTab({ t, handle, setHandle, speed, setSpeed, count, setCount, cost, user, submit }) {
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  return (
+    <div>
+      <div className="h1" style={{ marginBottom: 2 }}>{t.promoteTitle}</div>
+      <div className="sub">{t.promoteSub}</div>
+      <input value={handle} onChange={e => setHandle(e.target.value)} placeholder={t.yourHandle} className="input-field" style={{ marginBottom: 16 }} />
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 18 }}>
+        {["normal", "fast", "ultra"].map(sp => (
+          <button key={sp} onClick={() => setSpeed(sp)} style={{ textAlign: "start", padding: "14px 16px", borderRadius: 14, border: speed === sp ? "2px solid var(--a1)" : "1px solid var(--line)", background: speed === sp ? "rgba(0,229,160,.08)" : "var(--card)", cursor: "pointer", color: "#F6F4F2" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}><span style={{ fontWeight: 700, fontSize: 14 }}>{t["speed" + cap(sp)]}</span><Bolts n={SPEED_META[sp].bolts} /></div>
+            <div style={{ color: "var(--mute)", fontSize: 12 }}>{t["speed" + cap(sp) + "Desc"]}</div>
+          </button>
+        ))}
+      </div>
+      <div style={{ marginBottom: 8, fontSize: 13, color: "var(--sub)" }}>{t.followerCount}</div>
+      <div style={{ display: "flex", gap: 8, marginBottom: 18 }}>
+        {[100, 200, 300].map(n => <button key={n} onClick={() => setCount(n)} style={{ flex: 1, padding: 12, borderRadius: 12, border: count === n ? "2px solid var(--a2)" : "1px solid var(--line)", background: count === n ? "rgba(124,92,255,.1)" : "var(--card)", color: "#F6F4F2", fontWeight: 700, cursor: "pointer" }}>{n}</button>)}
+      </div>
+      <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: 16, marginBottom: 18, display: "flex", justifyContent: "space-between", alignItems: "center" }}><span style={{ color: "var(--sub)", fontSize: 13 }}>{t.totalCost}</span><CoinPill value={user.isAdmin ? t.unlimited : cost} small /></div>
+      <GradBtn onClick={submit} disabled={!handle.trim()} style={{ width: "100%" }}>{t.submitPromote}</GradBtn>
+    </div>
+  );
+}
+
+function ComplaintsTab({ t, lang, myCampaigns, verify }) {
+  return (
+    <div>
+      <div className="h1" style={{ marginBottom: 2 }}>{t.complaintsTitle}</div>
+      <div className="sub">{t.complaintsSub}</div>
+      {myCampaigns.length === 0 && <Empty icon={<Flag size={26} color="var(--mute)" />} text={t.noOwnCampaign} sub={t.noOwnCampaignBody} />}
+      {myCampaigns.map(c => (
+        <div key={c.id} style={{ marginBottom: 18 }}>
+          <div style={{ fontSize: 13, color: "var(--mute)", marginBottom: 8 }}>@{c.handle} · {c.confirmers.length} {t.of} {c.target}</div>
+          {c.confirmers.length === 0 && <div style={{ color: "var(--mute)", fontSize: 13, padding: "12px 0" }}>—</div>}
+          {c.confirmers.map(cf => (
+            <div key={cf.id} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: 14, marginBottom: 10 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: cf.status === "pending" ? 12 : 0 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <Logo size={34} round />
+                  <div>
+                    <button onClick={() => cf.instagramHandle && openIG(cf.instagramHandle)} style={{ background: "none", border: "none", padding: 0, cursor: cf.instagramHandle ? "pointer" : "default", color: "#F6F4F2", fontWeight: 700, fontSize: 14, display: "flex", alignItems: "center", gap: 4 }}>{cf.instagramHandle ? `@${cf.instagramHandle}` : (lang === "ar" ? "بلا حساب" : "No IG")}{cf.instagramHandle && <Instagram size={12} color="#38b6ff" />}</button>
+                    <div style={{ color: "var(--mute)", fontSize: 11 }}>{cf.name}</div>
+                  </div>
+                </div>
+                {cf.status === "verified" && <span style={{ color: "#33D17A", fontSize: 12, fontWeight: 600 }}>{t.verifiedTag}</span>}
+                {cf.status === "reported" && <span style={{ color: "#FF5C5C", fontSize: 12, fontWeight: 600 }}>{t.reportedTag}</span>}
+              </div>
+              {cf.status === "pending" && (
+                <div style={{ display: "flex", gap: 8 }}>
+                  <button onClick={() => verify(c.id, cf.id, true)} style={{ flex: 1, padding: 9, borderRadius: 10, border: "1px solid #33D17A55", background: "rgba(51,209,122,.1)", color: "#33D17A", fontWeight: 600, fontSize: 12, cursor: "pointer" }}>{t.legitBtn}</button>
+                  <button onClick={() => verify(c.id, cf.id, false)} style={{ flex: 1, padding: 9, borderRadius: 10, border: "1px solid #FF5C5C55", background: "rgba(255,92,92,.1)", color: "#FF5C5C", fontWeight: 600, fontSize: 12, cursor: "pointer" }}>{t.reportBtn}</button>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      ))}
+      <div style={{ display: "flex", justifyContent: "center", margin: "30px 0 20px" }}><Logo size={50} glow /></div>
+    </div>
+  );
+}
+
+function ProfileTab({ t, lang, setLang, user, updateUser, ed, setEd, save, onSwitch, onLogout, onReset }) {
+  return (
+    <div>
+      <div className="h1" style={{ marginBottom: 18 }}>{t.profileTitle}</div>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 18 }}>
+        <label style={{ position: "relative", cursor: "pointer" }}>
+          <AvatarView avatar={user.avatar} size={84} />
+          <div style={{ position: "absolute", bottom: -2, insetInlineEnd: -2, width: 28, height: 28, borderRadius: "50%", background: "var(--card2)", border: "2px solid var(--bg)", display: "flex", alignItems: "center", justifyContent: "center" }}><Camera size={14} /></div>
+          <input type="file" accept="image/*" style={{ display: "none" }} onChange={e => { const f = e.target.files && e.target.files[0]; if (f) resizeImg(f, d => updateUser({ avatar: d })); e.target.value = ""; }} />
+        </label>
+        <div style={{ fontWeight: 700, fontSize: 16, marginTop: 12 }}>{user.name}</div>
+        <div style={{ color: "var(--mute)", fontSize: 13 }}>{user.email}</div>
+        {user.instagramHandle && <button onClick={() => openIG(user.instagramHandle)} style={{ marginTop: 4, background: "none", border: "none", color: "#38b6ff", fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", gap: 4 }}><Instagram size={12} />@{user.instagramHandle}</button>}
+        {user.isAdmin && <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 6, background: "rgba(255,201,77,.12)", padding: "4px 10px", borderRadius: 999 }}><Crown size={12} color="#FFCB4D" /><span style={{ color: "#FFCB4D", fontSize: 11, fontWeight: 700 }}>{t.adminBadge}</span></div>}
+      </div>
+      <div style={{ marginBottom: 8, fontSize: 12, color: "var(--mute)" }}>{t.avatarPresetsTitle}</div>
+      <div style={{ display: "flex", gap: 8, marginBottom: 24, overflowX: "auto", paddingBottom: 4 }}>
+        {AV.map((_, i) => <button key={i} onClick={() => updateUser({ avatar: `preset:${i}` })} style={{ flexShrink: 0, width: 50, height: 50, borderRadius: "50%", border: user.avatar === `preset:${i}` ? "2px solid var(--a1)" : "2px solid transparent", padding: 0, cursor: "pointer", background: "none" }}><AvatarView avatar={`preset:${i}`} size={46} fontSize={22} /></button>)}
+      </div>
+      <div style={{ display: "flex", gap: 10, marginBottom: 20 }}>
+        <StatCard label={t.yourStars} value={<span style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}><Star size={14} color="#FFCB4D" />{user.stars}</span>} />
+        <StatCard label={t.lifetimeCoins} value={user.isAdmin ? "∞" : user.lifetimeCoins} />
+      </div>
+      <div style={{ marginBottom: 8, fontSize: 12, color: "var(--mute)" }}>{t.language}</div>
+      <select value={lang} onChange={e => setLang(e.target.value)} className="lang-select" style={{ marginBottom: 20 }}>{LANGS.map(o => <option key={o.code} value={o.code}>{o.label}</option>)}</select>
+      <div style={{ marginBottom: 8, fontSize: 12, color: "var(--mute)" }}>{t.accountSettings}</div>
+      <input value={ed.email} onChange={e => setEd(s => ({ ...s, email: e.target.value }))} placeholder={user.email} className="input-field sm" style={{ marginBottom: 8 }} />
+      <div style={{ marginBottom: 10 }}><PassInput value={ed.pass} onChange={v => setEd(s => ({ ...s, pass: v }))} placeholder={t.newPasswordPlaceholder} style={{ padding: "10px 14px", paddingInlineEnd: 44, borderRadius: 10 }} /></div>
+      <button onClick={save} style={{ width: "100%", padding: 10, borderRadius: 10, border: "1px solid var(--line)", background: "var(--card)", color: "#F6F4F2", fontWeight: 600, fontSize: 13, cursor: "pointer", marginBottom: 20 }}>{t.saveChanges}</button>
+      <MenuRow icon={<Plus size={18} />} label={t.switchAccount} onClick={onSwitch} />
+      <MenuRow icon={<LogOut size={18} />} label={t.logout} danger onClick={onLogout} />
+      <MenuRow icon={<AlertTriangle size={18} />} label={t.resetData} danger onClick={onReset} />
+    </div>
+  );
+}
+
+function AdminTab({ t, lang, members, commitDB, toast }) {
+  const [nm, setNm] = useState({ name: "", email: "", handle: "" });
+  const [gifts, setGifts] = useState({});
+  const add = () => {
+    const h = nm.handle.trim().replace("@", ""), em = nm.email.trim(), k = em.toLowerCase();
+    if (!em.includes("@")) { toast(lang === "ar" ? "بريد غير صحيح" : "Invalid email"); return; }
+    if (h && !isValidIG(h)) { toast(t.igHandleInvalid); return; }
+    commitDB(db => {
+      if (db[k]) return db;
+      return { ...db, [k]: { email: em, password: "", name: nm.name.trim(), instagramHandle: h, avatar: null, coins: 0, lifetimeCoins: 0, stars: 5, role: "member", strikes: 0, online: false, onboarded: true, confirmedCampaigns: [], confirmedHandles: [], followedAdmin: false } };
+    });
+    setNm({ name: "", email: "", handle: "" }); toast(t.addToast);
+  };
+  const patch = (k, p) => commitDB(db => db[k] ? { ...db, [k]: { ...db[k], ...p } } : db);
+  return (
+    <div>
+      <div className="h1" style={{ marginBottom: 18 }}>{t.adminTitle}</div>
+      <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: 14, marginBottom: 20 }}>
+        <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 10 }}>{t.addMemberTitle}</div>
+        <input value={nm.name} onChange={e => setNm(s => ({ ...s, name: e.target.value }))} placeholder={t.namePlaceholder} className="input-field sm" style={{ marginBottom: 8 }} />
+        <input value={nm.email} onChange={e => setNm(s => ({ ...s, email: e.target.value }))} placeholder={t.email} className="input-field sm" style={{ marginBottom: 8 }} />
+        <input value={nm.handle} onChange={e => setNm(s => ({ ...s, handle: e.target.value }))} placeholder={t.handlePlaceholder} className="input-field sm" style={{ marginBottom: 10 }} />
+        <GradBtn disabled={!nm.name.trim() || !nm.email.trim()} onClick={add} style={{ width: "100%", padding: 10, fontSize: 13 }}>{t.addBtn}</GradBtn>
+      </div>
+      {members.length === 0 && <Empty icon={<Users size={26} color="var(--mute)" />} text={t.noMembers} />}
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {members.map(m => {
+          const k = m.email.toLowerCase();
+          return (
+            <div key={k} style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: 12 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+                <Logo size={32} round />
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontWeight: 600, fontSize: 13 }}>{m.name}{m.strikes >= 3 && <span style={{ color: "#FF5C5C", marginInlineStart: 6, fontSize: 11 }}>{t.lockedTag}</span>}</div>
+                  <div style={{ color: "var(--mute)", fontSize: 11 }}>{m.email}{m.instagramHandle && ` · @${m.instagramHandle}`}</div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 3 }}><CoinPill value={m.coins} small /><span style={{ display: "flex", alignItems: "center", gap: 3, color: "#FFCB4D", fontSize: 11 }}><Star size={11} color="#FFCB4D" />{m.stars ?? 5}</span>{m.strikes > 0 && <span style={{ display: "flex", alignItems: "center", gap: 3, color: "#FF5C5C", fontSize: 11 }}><AlertTriangle size={11} />{m.strikes}</span>}</div>
+                </div>
+              </div>
+              <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
+                <select value={m.role || "member"} onChange={e => patch(k, { role: e.target.value })} style={{ flex: 1, background: "var(--card2)", color: "#F6F4F2", border: "1px solid var(--line2)", borderRadius: 8, padding: "6px 8px" }}><option value="member">{t.roleMember}</option><option value="admin">{t.roleAdmin}</option></select>
+                <button onClick={() => { if (window.confirm(t.deleteConfirm.replace("{name}", m.name))) { commitDB(db => { const n = { ...db }; delete n[k]; return n; }); toast(t.deleteToast); } }} style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,92,92,.1)", border: "1px solid rgba(255,92,92,.3)", borderRadius: 8, color: "#FF5C5C", padding: "6px 10px", cursor: "pointer" }}><Trash2 size={13} /></button>
+              </div>
+              <div style={{ display: "flex", gap: 8 }}>
+                <input value={gifts[k] ?? ""} onChange={e => setGifts(g => ({ ...g, [k]: e.target.value.replace(/\D/g, "") }))} placeholder={t.giftAmountPlaceholder} style={{ flex: 1, minWidth: 0, background: "var(--card2)", color: "#F6F4F2", border: "1px solid var(--line2)", borderRadius: 8, padding: "6px 8px" }} />
+                <button onClick={() => { const a = parseInt(gifts[k], 10); if (!a || a <= 0) return; commitDB(db => db[k] ? { ...db, [k]: { ...db[k], coins: (db[k].coins || 0) + a } } : db); setGifts(g => ({ ...g, [k]: "" })); toast(t.giftToast); }} style={{ display: "flex", alignItems: "center", gap: 4, background: "rgba(255,201,77,.12)", border: "1px solid rgba(255,201,77,.3)", borderRadius: 8, color: "#FFCB4D", fontSize: 11, fontWeight: 600, padding: "6px 10px", cursor: "pointer", whiteSpace: "nowrap" }}><Gift size={12} />{t.giftCoins}</button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function MainApp(p) {
+  const { t, lang, user, tab, setTab, toastMsg } = p;
+  const isAdm = user.isAdmin || user.role === "admin";
+  const tabs = [["earn", Coins, t.navEarn], ["promote", TrendingUp, t.navPromote], ["complaints", Flag, t.navComplaints], ["profile", User, t.navProfile]].concat(isAdm ? [["admin", Settings, t.navAdmin]] : []);
+  return (
+    <Shell dir={t.dir}>
+      {toastMsg && <div className="toast">{toastMsg}</div>}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "calc(env(safe-area-inset-top,0px) + 26px) 20px 14px", flexShrink: 0 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <button onClick={() => setTab("profile")} className="ring" style={{ border: 0, cursor: "pointer" }}><AvatarView avatar={user.avatar} size={40} fontSize={20} /></button>
+          <div><div style={{ fontWeight: 800, fontSize: 15, lineHeight: 1.2 }}>{user.name}{user.isAdmin && <Crown size={14} color="#FFCB4D" style={{ marginInlineStart: 4 }} />}</div><div style={{ color: "var(--mute)", fontSize: 11 }}>{t.appName}</div></div>
+        </div>
+        <CoinPill value={user.isAdmin ? "∞" : user.coins} />
+      </div>
+      <div key={tab} className="fade" style={{ flex: 1, overflowY: "auto", padding: "0 20px 120px" }}>
+        {tab === "earn" && (
+          <div className="hero">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 14 }}>
+              <div><div style={{ color: "var(--sub)", fontSize: 12 }}>{t.lifetimeCoins}</div><div style={{ fontSize: 32, fontWeight: 800, fontFamily: "'JetBrains Mono',monospace", lineHeight: 1.1 }}>{user.isAdmin ? "∞" : user.lifetimeCoins}</div></div>
+              <div className="chip" style={{ display: "flex", alignItems: "center", gap: 4 }}><Star size={13} color="#FFCB4D" />{user.stars}</div>
+            </div>
+            <GradBtn onClick={() => setTab("promote")} style={{ width: "100%", padding: 12, fontSize: 14 }}>🚀 {t.promoteTitle}</GradBtn>
+          </div>
+        )}
+        {tab === "earn" && <EarnTab t={t} earnList={p.earnList} user={user} confirmFollow={p.confirmFollow} />}
+        {tab === "promote" && <PromoteTab t={t} handle={p.handle} setHandle={p.setHandle} speed={p.speed} setSpeed={p.setSpeed} count={p.count} setCount={p.setCount} cost={p.cost} user={user} submit={p.submit} />}
+        {tab === "complaints" && <ComplaintsTab t={t} lang={lang} myCampaigns={p.myCampaigns} verify={p.verify} />}
+        {tab === "profile" && <ProfileTab t={t} lang={lang} setLang={p.setLang} user={user} updateUser={p.updateUser} ed={p.ed} setEd={p.setEd} save={p.save} onSwitch={p.logout} onLogout={p.logout} onReset={p.reset} />}
+        {tab === "admin" && isAdm && <AdminTab t={t} lang={lang} members={p.members} commitDB={p.commitDB} toast={p.toast} />}
+      </div>
+      <nav className="nav">
+        {tabs.map(([id, I, label]) => <button key={id} onClick={() => setTab(id)} className={"nb" + (tab === id ? " on" : "")}><I size={20} />{tab === id && <span>{label}</span>}</button>)}
+      </nav>
+    </Shell>
+  );
+}
+
+// ── التطبيق ──
+function App() {
+  const [stage, setStage] = useState("splash");
+  const [lang, setLang] = useState("ar");
+  const t = STRINGS[lang] || STRINGS.en;
+  const L = (ar, en) => (lang === "ar" ? ar : en);
+
+  const [mode, setMode] = useState("login");
+  const [err, setErr] = useState("");
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [su, setSu] = useState({ name: "", email: "", pass: "", confirm: "", ig: "" });
+  const [idx, setIdx] = useState(0);
+  const [tab, setTab] = useState("earn");
+  const [user, setUser] = useState(null);
+  const [ed, setEd] = useState({ email: "", pass: "" });
+  const [speed, setSpeed] = useState("normal");
+  const [handle, setHandle] = useState("");
+  const [count, setCount] = useState(100);
+  const [toastMsg, setToastMsg] = useState("");
+  const cost = Math.round(SPEED_META[speed].cost * (count / 100));
+
+  // مصدر الحقيقة: refs (متزامنة) + state للعرض
+  const [usersDB, setUsersDBState] = useState(() => ls.get(K_USERS, {}));
+  const [campaigns, setCampaigns] = useState(() => ls.get(K_CAMPS, []));
+  const dbRef = useRef(usersDB), cmpRef = useRef(campaigns), userRef = useRef(null), bcRef = useRef(null), toastT = useRef(null);
+
+  const toast = useCallback(msg => { setToastMsg(msg); clearTimeout(toastT.current); toastT.current = setTimeout(() => setToastMsg(""), 2400); }, []);
+  const commitDB = useCallback(fn => { const n = fn(dbRef.current); if (n === dbRef.current) return; dbRef.current = n; setUsersDBState(n); bcRef.current && bcRef.current.postMessage({ type: "users", data: n }); }, []);
+  const commitCmp = useCallback(fn => { const n = fn(cmpRef.current); cmpRef.current = n; setCampaigns(n); bcRef.current && bcRef.current.postMessage({ type: "campaigns", data: n }); }, []);
+
+  useEffect(() => { ls.set(K_USERS, usersDB); }, [usersDB]);
+  useEffect(() => { ls.set(K_CAMPS, campaigns); }, [campaigns]);
+
+  useEffect(() => {
+    if (typeof BroadcastChannel === "undefined") return;
+    const bc = new BroadcastChannel("follo_sync"); bcRef.current = bc;
+    bc.onmessage = ({ data: { type, data } }) => {
+      if (type === "users") {
+        dbRef.current = data; setUsersDBState(data);
+        const cu = userRef.current;
+        if (cu) {
+          const r = data[cu.email.toLowerCase()];
+          if (!r) { userRef.current = null; setUser(null); setStage("login"); }
+          else { const nu = { ...r, isAdmin: cu.isAdmin, ...(cu.isAdmin ? { coins: Infinity, lifetimeCoins: Infinity } : {}) }; userRef.current = nu; setUser(nu); }
+        }
+      } else { cmpRef.current = data; setCampaigns(data); }
+    };
+    return () => bc.close();
+  }, []);
+
+  const updateUser = useCallback(patch => {
+    const prev = userRef.current; if (!prev) return;
+    const next = typeof patch === "function" ? patch(prev) : { ...prev, ...patch };
+    if (next === prev) return;
+    userRef.current = next; setUser(next);
+    commitDB(db => ({ ...db, [next.email.toLowerCase()]: next }));
+  }, [commitDB]);
+
+  const enter = me => {
+    userRef.current = me; setUser(me); setTab("earn"); setErr("");
+    setStage(!me.followedAdmin ? "followGate" : me.onboarded ? "app" : "onboarding");
+  };
+
+  const onLogin = () => {
+    const key = form.email.trim().toLowerCase();
+    if (!key.includes("@") || form.password.length < 4) { setErr(L("أدخل بريداً صحيحاً وكلمة مرور 4 أحرف فأكثر", "Enter valid email + password (4+ chars)")); return; }
+    const isAdmin = key === ADMIN_EMAIL && form.password === ADMIN_PASSWORD;
+    const ex = dbRef.current[key];
+    if (key === ADMIN_EMAIL && !isAdmin) { setErr(L("كلمة المرور غير صحيحة", "Wrong password")); return; }
+    if (!ex && !isAdmin) { setErr(L("لا يوجد حساب بهذا البريد.", "No account with this email.")); return; }
+    if (ex && !isAdmin && ex.password && form.password !== ex.password) { setErr(L("كلمة المرور غير صحيحة", "Wrong password")); return; }
+    const base = ex || { email: ADMIN_EMAIL, name: "FOLLO Admin", avatar: null, stars: 5, instagramHandle: ADMIN_INSTAGRAM, strikes: 0, onboarded: true };
+    const me = {
+      ...base, password: base.password || form.password, online: true,
+      confirmedCampaigns: base.confirmedCampaigns || [], confirmedHandles: base.confirmedHandles || [],
+      ...(isAdmin
+        ? { isAdmin: true, role: "admin", coins: Infinity, lifetimeCoins: Infinity, followedAdmin: true }
+        : { isAdmin: false, role: base.role || "member", coins: base.coins || 0, lifetimeCoins: base.lifetimeCoins || 0 })
+    };
+    commitDB(db => ({ ...db, [key]: me }));
+    ls.set(K_SESSION, key);
+    enter(me);
+  };
+
+  const onSignup = () => {
+    const name = su.name.trim(), em = su.email.trim(), key = em.toLowerCase(), ig = su.ig.replace("@", "").trim();
+    if (!name) { setErr(L("أدخل اسمك", "Enter your name")); return; }
+    if (!em.includes("@")) { setErr(L("بريد غير صحيح", "Invalid email")); return; }
+    if (su.pass.length < 4) { setErr(L("كلمة المرور 4 أحرف فأكثر", "Password 4+ chars")); return; }
+    if (su.pass !== su.confirm) { setErr(L("كلمتا المرور غير متطابقتين", "Passwords don't match")); return; }
+    const isAdmin = key === ADMIN_EMAIL && su.pass === ADMIN_PASSWORD;
+    if (key === ADMIN_EMAIL && !isAdmin) { setErr(L("هذا البريد محجوز", "This email is reserved")); return; }
+    if (!isAdmin) {
+      if (!ig) { setErr(L("أدخل حسابك على انستقرام", "Enter Instagram handle")); return; }
+      if (!isValidIG(ig)) { setErr(t.igHandleInvalid); return; }
+    }
+    if (dbRef.current[key]) { setErr(L("هذا البريد مستخدم من قبل.", "Email already used.")); return; }
+    const me = { email: em, password: su.pass, name, avatar: null, coins: isAdmin ? Infinity : 250, lifetimeCoins: isAdmin ? Infinity : 250, stars: 5, isAdmin, role: isAdmin ? "admin" : "member", instagramHandle: isAdmin ? ADMIN_INSTAGRAM : ig, strikes: 0, online: true, followedAdmin: isAdmin, onboarded: isAdmin, confirmedCampaigns: [], confirmedHandles: [] };
+    commitDB(db => ({ ...db, [key]: me }));
+    ls.set(K_SESSION, key);
+    enter(me);
+  };
+
+  const logout = () => {
+    updateUser({ online: false });
+    ls.del(K_SESSION); userRef.current = null; setUser(null);
+    setTab("earn"); setForm({ email: "", password: "" }); setStage("login");
+  };
+  const reset = () => { if (window.confirm(t.resetConfirm)) { [K_USERS, K_CAMPS, K_SESSION].forEach(ls.del); window.location.reload(); } };
+
+  const isMine = c => (c.ownerEmail ? c.ownerEmail === (user && user.email.toLowerCase()) : c.ownerName === (user && user.name));
+
+  const confirmFollow = cid => {
+    const u = userRef.current, c = cmpRef.current.find(x => x.id === cid);
+    if (!u || !c || c.confirmers.length >= c.target || c.confirmers.some(x => x.id === u.email)) return;
+    if (c.ownerEmail === u.email.toLowerCase()) return;
+    const hk = c.handle.toLowerCase();
+    if ((u.confirmedHandles || []).includes(hk)) return;
+    updateUser(x => ({ ...x, coins: x.coins + 10, lifetimeCoins: x.lifetimeCoins + 10, confirmedCampaigns: [...(x.confirmedCampaigns || []), cid], confirmedHandles: [...(x.confirmedHandles || []), hk] }));
+    commitCmp(cs => cs.map(x => x.id === cid ? { ...x, confirmers: [...x.confirmers, { id: u.email, name: u.name, instagramHandle: u.instagramHandle, status: "pending" }] } : x));
+    toast(L("+10 عملات! تم تأكيد المتابعة", "+10 coins! Follow confirmed"));
+  };
+
+  const submit = () => {
+    const u = userRef.current, h = handle.replace("@", "").trim();
+    if (!isValidIG(h)) { toast(t.igHandleInvalid); return; }
+    if (!u.isAdmin && u.coins < cost) { toast(t.notEnoughCoins); return; }
+    if (!u.isAdmin) updateUser(x => ({ ...x, coins: x.coins - cost }));
+    commitCmp(cs => [{ id: "u" + Date.now(), ownerName: u.name, ownerEmail: u.email.toLowerCase(), handle: h, speed, target: count, confirmers: [], createdAt: Date.now() }, ...cs]);
+    setHandle(""); toast(t.promoteSuccess); setTab("earn");
+  };
+
+  const verify = (cid, fid, ok) => {
+    const camp = cmpRef.current.find(c => c.id === cid), cf = camp && camp.confirmers.find(f => f.id === fid);
+    if (!cf || cf.status !== "pending") return;
+    commitCmp(cs => cs.map(c => c.id !== cid ? c : { ...c, confirmers: c.confirmers.map(f => f.id === fid ? { ...f, status: ok ? "verified" : "reported" } : f) }));
+    const k = fid.toLowerCase(), rec = dbRef.current[k];
+    if (!rec) { toast(ok ? t.verifyToast : t.reportToast.replace("{n}", "?")); return; }
+    if (ok) { commitDB(db => ({ ...db, [k]: { ...db[k], stars: (db[k].stars || 0) + 1 } })); toast(t.verifyToast); return; }
+    const strikes = (rec.strikes || 0) + 1;
+    if (strikes >= 3) { commitDB(db => { const n = { ...db }; delete n[k]; return n; }); toast(t.autoDeleteToast.replace("{name}", rec.name)); }
+    else { commitDB(db => ({ ...db, [k]: { ...db[k], coins: Math.max(0, (db[k].coins || 0) - 100), strikes } })); toast(t.reportToast.replace("{n}", strikes)); }
+  };
+
+  const save = () => {
+    const u = userRef.current, ne = ed.email.trim() || u.email, ok = u.email.toLowerCase(), nk = ne.toLowerCase();
+    if (!ne.includes("@") || (nk !== ok && (dbRef.current[nk] || u.isAdmin))) { toast(L("بريد غير صالح أو مستخدم", "Invalid or used email")); return; }
+    if (ed.pass && ed.pass.length < 4) { toast(L("كلمة المرور 4 أحرف فأكثر", "Password 4+ chars")); return; }
+    const next = { ...u, email: ne, password: ed.pass || u.password };
+    userRef.current = next; setUser(next);
+    commitDB(db => { const n = { ...db }; if (ok !== nk) delete n[ok]; n[nk] = next; return n; });
+    if (ok !== nk) commitCmp(cs => cs.map(c => ({ ...c, ownerEmail: c.ownerEmail === ok ? nk : c.ownerEmail, confirmers: c.confirmers.map(f => f.id.toLowerCase() === ok ? { ...f, id: ne } : f) })));
+    ls.set(K_SESSION, nk); setEd({ email: "", pass: "" }); toast(t.savedToast);
+  };
+
+  // دخول تلقائي من الجلسة المحفوظة
+  useEffect(() => {
+    if (stage !== "splash") return;
+    const tm = setTimeout(() => {
+      const k = ls.get(K_SESSION, null), s = k && dbRef.current[k];
+      if (!s) { setStage("login"); return; }
+      const adm = k === ADMIN_EMAIL && s.role === "admin";
+      enter({ ...s, isAdmin: adm, coins: adm ? Infinity : (s.coins || 0), lifetimeCoins: adm ? Infinity : (s.lifetimeCoins || 0), confirmedCampaigns: s.confirmedCampaigns || [], confirmedHandles: s.confirmedHandles || [] });
+    }, 1800);
+    return () => clearTimeout(tm);
+  }, [stage]);
+
+  const members = Object.entries(usersDB).filter(([k, m]) => m.email && k !== ADMIN_EMAIL && k !== (user && user.email.toLowerCase())).map(([, m]) => m);
+  const hs = (user && user.confirmedHandles) || [];
+  const earnList = campaigns.filter(c => !isMine(c) && c.confirmers.length < c.target && !hs.includes(c.handle.toLowerCase())).sort((a, b) => SPEED_RANK[b.speed] - SPEED_RANK[a.speed] || b.createdAt - a.createdAt);
+  const myCampaigns = campaigns.filter(isMine);
+
+  if (stage === "splash") return <Splash t={t} onAnother={() => setStage("login")} />;
+  if (stage === "login") return <Login t={t} lang={lang} mode={mode} setMode={setMode} form={form} setForm={setForm} su={su} setSu={setSu} err={err} setErr={setErr} onLogin={onLogin} onSignup={onSignup} onReset={reset} />;
+  if (stage === "followGate" && user) return <FollowGate t={t} onOpen={() => openIG(ADMIN_INSTAGRAM)} onConfirm={() => { updateUser({ followedAdmin: true }); setStage(userRef.current.onboarded ? "app" : "onboarding"); }} onBack={logout} />;
+  if (stage === "onboarding" && user) return <Onboarding t={t} idx={idx} setIdx={setIdx} onDone={() => { updateUser({ onboarded: true }); setStage("app"); }} />;
+  if (stage === "app" && user) return <MainApp t={t} lang={lang} setLang={setLang} user={user} tab={tab} setTab={setTab} toastMsg={toastMsg} toast={toast} members={members} commitDB={commitDB} updateUser={updateUser}
+    handle={handle} setHandle={setHandle} speed={speed} setSpeed={setSpeed} count={count} setCount={setCount} cost={cost} earnList={earnList} myCampaigns={myCampaigns}
+    ed={ed} setEd={setEd} confirmFollow={confirmFollow} submit={submit} verify={verify} save={save} logout={logout} reset={reset} />;
+  return null;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<StrictMode><App /></StrictMode>);
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
