@@ -1,5 +1,5 @@
 /* FOLLO – Service Worker */
-const VERSION = "follo-v2";
+const VERSION = "follo-v3";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 const CDN = [
   "https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js",
