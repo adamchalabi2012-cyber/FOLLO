@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#0A0D14" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet" />
+<title>FOLLO</title>
+<style>
+:root{--bg:#0B0E14;--card:#121722;--line:#232B3B;--mute:#7C879B;--sub:#A9B2C3;--tx:#EEF1F6;--navbg:rgba(11,14,20,.92);--pop:#171D2B;--a1:#F5B94A;--a2:#E5646B;--g:#F5B94A}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tajawal,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body,#root{height:100%}
+body{background:var(--bg);color:var(--tx);overflow:hidden;font-size:15px;line-height:1.5}
+button{font-family:inherit}
+.app{overflow:hidden;max-width:480px;height:100%;height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 10px}
+.who{display:flex;align-items:center;gap:10px;min-width:0;flex:1;background:none;border:0;color:var(--tx);cursor:pointer;text-align:start}
+.wn{display:flex;flex-direction:column;min-width:0;line-height:1.3}.wn b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wn small{font-size:11px;color:var(--mute)}
+.tact{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ib{position:relative;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+.ib.on{background:var(--a1);color:#0B0E14;border-color:transparent}
+.scroll{flex:1;overflow-y:auto;padding:4px 16px 104px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.in{width:100%;min-height:48px;background:color-mix(in srgb,var(--tx) 5%,transparent);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--tx);margin-bottom:10px;font-size:16px;outline:none;transition:border-color .15s}
+.in::placeholder{color:var(--mute)}
+.in:focus{border-color:var(--a1)}
+.btn{width:100%;min-height:48px;background:var(--a1);color:#0B0E14;font-weight:800;border:0;border-radius:12px;padding:0 16px;font-size:15px;cursor:pointer;transition:transform .08s,opacity .15s}
+.btn:active{transform:scale(.98);opacity:.9}
+.btn2{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:color-mix(in srgb,var(--tx) 6%,transparent);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:13px;cursor:pointer;font-weight:700;transition:background .15s}
+.btn2:active{background:color-mix(in srgb,var(--tx) 12%,transparent)}
+.pill{display:inline-flex;align-items:center;gap:5px;background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--a1);border-radius:99px;height:34px;padding:0 12px;font-weight:800;font-size:14px}
+.row{display:flex;gap:8px;align-items:center}
+.sm{color:var(--mute);font-size:12.5px;line-height:1.6}
+.h1{font-size:22px;font-weight:800;margin:8px 2px 14px;letter-spacing:-.2px}
+.err{color:#FF6B6B;font-size:13px;margin-bottom:10px}
+.bar{height:5px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a1);border-radius:6px}
+.nav{position:absolute;bottom:0;inset-inline:0;display:flex;gap:2px;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--navbg);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nb{position:relative;flex:1;height:52px;border:0;border-radius:12px;background:none;color:var(--mute);font-size:11px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:color .15s}
+.nb.on{color:var(--a1)}
+.nb.on::before{content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:3px;background:var(--a1)}
+.lvl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.lvl .top2{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.lvl .em{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;background:color-mix(in srgb,var(--a1) 16%,var(--card));flex-shrink:0}
+.lvl .bar{height:8px}.lvl .bar i{transition:width .6s ease}
+.bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bdg>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.bdg .e{font-size:26px;display:block;margin-bottom:4px}
+.bdg b{font-size:12px;display:block;line-height:1.4}.bdg small{font-size:10.5px;color:var(--mute);display:block;margin-top:2px;line-height:1.4}
+.bdg .off{opacity:.45;filter:grayscale(1)}
+.bdg .on{border-color:var(--a1)}
+.sec{font-size:12px;font-weight:800;letter-spacing:.3px;color:var(--mute);margin:22px 4px 8px}
+.lb{display:block;font-size:12px;color:var(--mute);margin:0 2px 5px}
+.av{width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--a1) 18%,var(--card));color:var(--a1);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero{text-align:center;padding:10px 0 4px}.hero .av{width:76px;height:76px;font-size:32px;margin:0 auto 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px;text-align:center}
+.stats b{display:block;font-size:20px}.stats span{font-size:11px;color:var(--mute)}
+.tag{background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--a1);border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700;margin-inline-start:6px}
+.grow{flex:1;min-width:0}
+.out{width:100%;padding:0 13px;margin-top:6px;color:#FF7A7A}
+.empty{text-align:center;padding:28px 14px}
+.toast{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline:16px;background:var(--pop);border:1px solid var(--line);border-radius:12px;padding:11px;text-align:center;font-size:13px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:24px;z-index:50;animation:fi .15s}
+.dlg{width:100%;max-width:360px;background:var(--pop);border:1px solid var(--line);border-radius:22px;padding:22px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.4);max-height:80vh;overflow:auto}
+.dlg h3{font-size:18px;margin-bottom:6px}.dlg p{color:var(--sub);font-size:14px;line-height:1.8}
+.acts{display:flex;gap:10px;margin-top:20px}.acts button{flex:1;padding:12px}
+.dng{background:#E5484D;color:#fff;border:0}.danger{color:#FF5C5C}
+.ibox{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px;background:rgba(229,72,77,.15);color:#FF6369}
+.ibox.nrm{background:rgba(139,108,255,.16);color:var(--a2)}
+.bell{position:relative;padding:8px 10px}.dot{position:absolute;top:-5px;inset-inline-start:-5px;background:#E5484D;color:#fff;font-style:normal;font-size:10px;border-radius:99px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center}
+.msg{border-bottom:1px solid var(--line);padding:10px 0;font-size:14px;line-height:1.7}.msg:last-child{border:0}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}.sw.on{border-color:var(--tx)}
+.bub{max-width:80%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.6;word-break:break-word}
+.chatv{position:fixed;top:0;height:100dvh;left:50%;transform:translateX(-50%);width:100%;max-width:480px;overflow:hidden;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+.chh{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:var(--pop);border-bottom:1px solid var(--line)}
+.chm{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px}
+.chb{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--pop);border-top:1px solid var(--line)}
+.chb input{flex:1;margin:0;border-radius:24px;padding:11px 16px}
+.snd{width:46px;height:46px;border-radius:50%;border:0;background:var(--g);color:#06141A;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.dsep{align-self:center;background:var(--pop);color:var(--sub);font-size:11px;padding:3px 12px;border-radius:99px;margin:8px 0}
+.bb{max-width:82%;padding:7px 11px 6px;border-radius:14px;font-size:15px;line-height:1.55;word-break:break-word;white-space:pre-wrap}
+.mt{float:inline-end;margin-inline-start:10px;margin-top:7px;font-size:10px;opacity:.8;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.crow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--tx);cursor:pointer;text-align:start}
+.lockbox{display:flex;flex-direction:column;justify-content:center;padding:28px;text-align:center}
+.pod{display:flex;align-items:flex-end;gap:8px;margin:4px 0 14px;direction:ltr}
+.pod>div{flex:1;min-width:0;text-align:center}
+.pod .av{margin:0 auto 6px}
+.pod b{display:block;font-size:12.5px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .col{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:10px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
+.pod .col span{font-size:24px;line-height:1.2}.pod .col strong{font-size:15px}
+.pod .p1 .col{height:122px;background:color-mix(in srgb,var(--a1) 14%,var(--card));border-color:var(--a1)}
+.pod .p2 .col{height:98px}.pod .p3 .col{height:82px}
+.pod .me b{color:var(--a1)}
+.rk{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.rk .n{width:24px;text-align:center;font-weight:800;color:var(--mute)}
+.rk.me{background:color-mix(in srgb,var(--a1) 10%,transparent);border-radius:12px;padding-inline:10px;border-bottom-color:transparent}
+.skl{height:54px;border-radius:14px;background:var(--card);margin-bottom:8px;animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.skl{animation:none}}
+@keyframes fi{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+firebase.initializeApp({
+  apiKey: "AIzaSyAxeTgK7B00d95JEjIP0etsXGEix0IDdog",
+  authDomain: "follo-ccb3e.firebaseapp.com",
+  projectId: "follo-ccb3e",
+  storageBucket: "follo-ccb3e.firebasestorage.app",
+  messagingSenderId: "155156693401",
+  appId: "1:155156693401:web:90a5b21d9d51708f061308",
+  measurementId: "G-PERP40CEJE"
+});
+const auth = firebase.auth(), db = firebase.firestore(), FV = firebase.firestore.FieldValue;
+
+const ADMIN = "adamchalabi2012@gmail.com", ADMIN_IG = "maestro_efoot";
+const SPEED = { normal: 1200, fast: 2400, ultra: 3600 }, RANK = { normal: 1, fast: 2, ultra: 3 };
+const SPEED_AR = { normal: "عادية", fast: "سريعة", ultra: "فائقة السرعة" };
+const STATUS_AR = { pending: "بانتظار المراجعة", verified: "موثّق ✓", reported: "مُبلَّغ عنه", penalized: "خُصم منه 100 عملة" };
+
+const key = e => e.trim().toLowerCase();
+const validIG = h => /^[a-zA-Z0-9._]{1,30}$/.test(h) && !/^\.|\.$|\.\./.test(h);
+const openIG = h => window.open(`https://instagram.com/${h}`, "_blank");
+const msg = e => ({
+  "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحة",
+  "auth/email-already-in-use": "هذا البريد مسجّل من قبل",
+  "auth/invalid-email": "بريد غير صحيح",
+  "auth/too-many-requests": "محاولات كثيرة، انتظر قليلاً",
+  "auth/network-request-failed": "تحقق من اتصالك بالإنترنت",
+  "auth/weak-password": "كلمة المرور ضعيفة"
+})[e.code] || "حدث خطأ، حاول مجدداً";
+const P = {
+  coin: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v10M9 10c0-1 1-2 3-2s3 1 3 2-1 2-3 2-3 1-3 2 1 2 3 2 3-1 3-2",
+  rocket: "M3 11l18-8-8 18-2-8-8-2z", flag: "M5 21V4M5 4h11l-2 4 2 4H5",
+  user: "M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c0-4 4-7 8-7s8 3 8 7", shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+  bell: "M6 16v-5a6 6 0 1112 0v5l2 2H4zM10 21h4", trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
+  insta: "M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM12 8a4 4 0 100 8 4 4 0 000-8zM17.5 6.5h.01",
+  warn: "M12 3l10 18H2zM12 10v5M12 18h.01", info: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5h.01",
+  chat: "M4 5h16v11H9l-5 4z", trophy: "M8 4h8v5a4 4 0 01-8 0zM8 6H4v2a3 3 0 003 3M16 6h4v2a3 3 0 01-3 3M12 13v4M8 20h8", back: "M9 5l7 7-7 7", check: "M5 12.5l4.5 4.5L19 7", check2: "M1.5 12.5l4.5 4.5L15 7M9 14l3 3L22 7"
+};
+const Ico = ({ n, s = 20 }) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={P[n]} /></svg>;
+const Av = ({ u, size = 44 }) => u.photo ? <img src={u.photo} alt="" className="av" style={{ width: size, height: size, objectFit: "cover" }} /> : <span className="av" style={{ width: size, height: size, fontSize: size * .4 }}>{(u.name || "?").trim().charAt(0).toUpperCase()}</span>;
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
+const shrink = (f, max, q, sq) => new Promise(res => {
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement("canvas"), x = c.getContext("2d");
+    if (sq) { c.width = c.height = max; const k = Math.max(max / im.width, max / im.height), w = im.width * k, h = im.height * k; x.drawImage(im, (max - w) / 2, (max - h) / 2, w, h); }
+    else { const k = Math.min(1, max / Math.max(im.width, im.height)); c.width = im.width * k; c.height = im.height * k; x.drawImage(im, 0, 0, c.width, c.height); }
+    URL.revokeObjectURL(im.src); res(c.toDataURL("image/jpeg", q));
+  };
+  im.src = URL.createObjectURL(f);
+});
+const GAv = ({ photo, size = 44 }) => photo ? <img src={photo} alt="" className="av" style={{ width: size, height: size, objectFit: "cover" }} /> : <span className="av" style={{ width: size, height: size }}><Ico n="chat" s={size * .45} /></span>;
+const MODES = { dark: { bg: "#0B0E14", card: "#121722", line: "#232B3B", tx: "#EEF1F6", mute: "#7C879B", sub: "#A9B2C3", navbg: "rgba(11,14,20,.92)", pop: "#171D2B" },
+  light: { bg: "#F4F6FA", card: "#FFFFFF", line: "#E2E7EF", tx: "#101828", mute: "#667085", sub: "#475467", navbg: "rgba(255,255,255,.94)", pop: "#FFFFFF" } };
+const ACCS = [["#2DE2B0", "#4C8DFF", "#9B6CFF"], ["#4C8DFF", "#5B7CFA", "#7C5CFF"], ["#F5B94A", "#F08A4B", "#E5646B"], ["#F472B6", "#C26BE8", "#7C6CFF"]];
+const applyTheme = t => {
+  const r = document.documentElement.style, m = MODES[t.m] || MODES.dark, a = ACCS[t.a] || ACCS[0];
+  Object.entries(m).forEach(([k, v]) => r.setProperty("--" + k, v));
+  r.setProperty("--a1", a[0]); r.setProperty("--a2", a[2]); r.setProperty("--g", a[0]);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", m.bg);
+};
+const LS = "follo_lock";
+const Logo = ({ size = 44 }) => <img src="icon-512.png" alt="" style={{ width: size, height: size, borderRadius: "50%", objectFit: "cover", flexShrink: 0 }} />;
+
+function Login({ busy, err, setErr }) {
+  const [mode, setMode] = useState("login");
+  const [f, setF] = useState({ name: "", email: "", pass: "", confirm: "", ig: "" });
+  const set = (k, v) => setF(s => ({ ...s, [k]: v }));
+
+  const go = async () => {
+    setErr("");
+    const k = key(f.email);
+    if (!k.includes("@")) return setErr("بريد غير صحيح");
+    if (mode === "login") {
+      busy.current = true;
+      try {
+        await auth.signInWithEmailAndPassword(k, f.pass);
+        const s = await db.collection("users").doc(k).get();
+        if (!s.exists) {
+          await auth.signOut();
+          setMode("signup");
+          setErr("حسابك موجود لكن ملفه غير مكتمل. اضغط «إنشاء حساب» واكتب اسمك واسم انستقرام وكلمة المرور نفسها لإكماله");
+        }
+      } catch (e) { setErr(msg(e)); }
+      busy.current = false;
+      return;
+    }
+    const ig = f.ig.replace("@", "").trim();
+    if (!f.name.trim()) return setErr("أدخل اسمك");
+    if (f.pass.length < 6) return setErr("كلمة المرور 6 أحرف فأكثر");
+    if (f.pass !== f.confirm) return setErr("كلمتا المرور غير متطابقتين");
+    if (!validIG(ig)) return setErr("اسم حسابك على انستقرام غير صالح");
+    busy.current = true;
+    try {
+      let existed = false;
+      try {
+        await auth.createUserWithEmailAndPassword(k, f.pass);
+      } catch (e) {
+        if (e.code !== "auth/email-already-in-use") throw e;
+        existed = true;
+        await auth.signInWithEmailAndPassword(k, f.pass);
+      }
+      const ref = db.collection("users").doc(k), s = await ref.get();
+      if (s.exists) {
+        if (existed) {
+          await auth.signOut();
+          setErr("هذا البريد مسجّل من قبل، سجّل الدخول بدلاً من ذلك");
+        } else {
+          await ref.update({ name: f.name.trim(), ig });
+        }
+      } else {
+        await ref.set({ email: k, name: f.name.trim(), ig, coins: 250, lifetime: 250, strikes: 0, followed: false, confirmedIds: [], confirmedHandles: [] });
+      }
+    } catch (e) { setErr(msg(e)); }
+    busy.current = false;
+  };
+
+  return (
+    <div className="app" style={{ justifyContent: "center", padding: 24 }}>
+      <div style={{ textAlign: "center", marginBottom: 20 }}>
+        <Logo size={120} />
+        <div className="sm" style={{ marginTop: 10, fontSize: 13 }}>بادل المتابعات، اربح العملات</div>
+      </div>
+      <div className="row" style={{ background: "var(--card)", borderRadius: 12, padding: 4, marginBottom: 14 }}>
+        {["login", "signup"].map(m => (
+          <button key={m} className="btn2" style={{ flex: 1, border: 0, background: mode === m ? "var(--g)" : "none", color: mode === m ? "#06141A" : "var(--sub)" }}
+            onClick={() => { setMode(m); setErr(""); }}>{m === "login" ? "تسجيل الدخول" : "إنشاء حساب"}</button>
+        ))}
+      </div>
+      {mode === "signup" && <input className="in" placeholder="اسمك في التطبيق" value={f.name} onChange={e => set("name", e.target.value)} />}
+      <input className="in" placeholder="البريد الإلكتروني" value={f.email} onChange={e => set("email", e.target.value)} />
+      <input className="in" type="password" placeholder="كلمة المرور" value={f.pass} onChange={e => set("pass", e.target.value)} />
+      {mode === "signup" && <>
+        <input className="in" type="password" placeholder="تأكيد كلمة المرور" value={f.confirm} onChange={e => set("confirm", e.target.value)} />
+        <input className="in" placeholder="اسم حسابك على انستقرام بدون @" value={f.ig} onChange={e => set("ig", e.target.value)} />
+      </>}
+      {err && <div className="err">{err}</div>}
+      <button className="btn" onClick={go}>{mode === "login" ? "تسجيل الدخول" : "إنشاء حساب"}</button>
+    </div>
+  );
+}
+
+function Lock({ onOpen, onForgot }) {
+  const [v, setV] = useState(""), [e, setE] = useState(false);
+  const go = async () => { if (await sha(v) === localStorage.getItem(LS)) onOpen(); else { setE(true); setV(""); } };
+  return (
+    <div className="app lockbox">
+      <Logo size={96} />
+      <h2 style={{ margin: "16px 0 6px" }}>التطبيق مقفل</h2>
+      <p className="sm" style={{ marginBottom: 16 }}>أدخل كلمة القفل للمتابعة</p>
+      <input className="in" type="password" autoFocus value={v} onChange={x => { setV(x.target.value); setE(false); }} onKeyDown={x => x.key === "Enter" && go()} placeholder="كلمة القفل" />
+      {e && <div className="err">كلمة القفل غير صحيحة</div>}
+      <button className="btn" onClick={go}>فتح</button>
+      <button className="sm" style={{ marginTop: 16, background: "none", border: 0, color: "var(--sub)" }} onClick={onForgot}>نسيت كلمة القفل؟ تسجيل الخروج</button>
+    </div>
+  );
+}
+
+function MemberRow({ m, adjust, remove, setPost }) {
+  const [n, setN] = useState(""), [why, setWhy] = useState("");
+  const go = sg => { const a = parseInt(n, 10); if (!(a > 0)) return; adjust(m.email, sg * a, why.trim()); setN(""); setWhy(""); };
+  return (
+    <div className="card">
+      <div className="row"><Av u={m} /><div className="grow"><b>{m.name}</b><div className="sm">{m.email}{m.ig && ` · @${m.ig}`}</div></div><span className="pill"><Ico n="coin" s={15} /> {m.coins || 0}</span></div>
+      <div className="sm" style={{ margin: "8px 0 10px" }}>الإنذارات: {m.strikes || 0}</div>
+      <button className="btn2" style={{ width: "100%", marginBottom: 10, padding: 10, color: m.canPost ? "var(--a1)" : undefined }} onClick={() => setPost(m, !m.canPost)}>{m.canPost ? "يكتب في المجموعة ✓ (اضغط للإلغاء)" : "السماح بالكتابة في المجموعة"}</button>
+      <input className="in" style={{ marginBottom: 8, padding: 10 }} inputMode="numeric" placeholder="عدد العملات" value={n} onChange={e => setN(e.target.value.replace(/\D/g, ""))} />
+      <input className="in" style={{ marginBottom: 8, padding: 10 }} placeholder="السبب (اختياري) — يصله كرسالة" value={why} onChange={e => setWhy(e.target.value)} />
+      <div className="row">
+        <button className="btn2" style={{ flex: 1 }} onClick={() => go(1)}>منح</button>
+        <button className="btn2 danger" style={{ flex: 1 }} onClick={() => go(-1)}>خصم</button>
+        <button className="btn2 danger" onClick={() => remove(m)} aria-label="حذف"><Ico n="trash" s={16} /></button>
+      </div>
+    </div>
+  );
+}
+
+const LEVELS = [
+  { n: "مبتدئ", e: "🌱", xp: 0 }, { n: "برونزي", e: "🥉", xp: 100 }, { n: "فضي", e: "🥈", xp: 300 },
+  { n: "ذهبي", e: "🥇", xp: 700 }, { n: "ماسي", e: "💎", xp: 1500 }
+];
+// XP تُحسب من بيانات محمية بقواعد Firestore (مهام مؤكدة + حملات)، ولا تُخزَّن في حقل قابل للتعديل
+const calcXP = (u, created) => ((u.confirmedIds || []).length * 10) + created * 25;
+const calcLevel = xp => {
+  let i = 0; LEVELS.forEach((l, k) => { if (xp >= l.xp) i = k; });
+  const cur = LEVELS[i], nxt = LEVELS[i + 1] || null;
+  return { i, cur, nxt, pct: nxt ? Math.min(100, (xp - cur.xp) / (nxt.xp - cur.xp) * 100) : 100, left: nxt ? nxt.xp - xp : 0 };
+};
+const BADGES = [
+  { id: "t1", e: "🎯", n: "أول مهمة", d: "أكمل مهمة واحدة", f: (t) => t >= 1, g: 1, v: t => t },
+  { id: "t10", e: "⭐", n: "10 مهام", d: "أكمل 10 مهام", f: (t) => t >= 10, g: 10, v: t => t },
+  { id: "t25", e: "🔥", n: "المستخدم النشيط", d: "أكمل 25 مهمة", f: (t) => t >= 25, g: 25, v: t => t },
+  { id: "t50", e: "🏆", n: "50 مهمة", d: "أكمل 50 مهمة", f: (t) => t >= 50, g: 50, v: t => t },
+  { id: "t100", e: "👑", n: "المستخدم المحترف", d: "أكمل 100 مهمة", f: (t) => t >= 100, g: 100, v: t => t },
+  { id: "mk", e: "🚀", n: "منشئ الحملات", d: "أنشئ حملة", f: (t, c) => c >= 1, g: 1, v: (t, c) => c },
+  { id: "vip", e: "💫", n: "عضو مميز", d: "انضم لمجموعة المجتمع", f: (t, c, u) => !!u.group, g: 1, v: (t, c, u) => u.group ? 1 : 0 }
+];
+
+const DAILY = [{ id: "d1", n: "أكّد متابعة واحدة", need: 1, r: 5 }, { id: "d2", n: "أكّد 3 متابعات", need: 3, r: 15 }, { id: "d3", n: "أكّد 5 متابعات", need: 5, r: 30 }];
+const dayNo = () => Math.floor(Date.now() / 864e5);
+const dailyReward = s => 4 + Math.min(s, 7);
+
+function App() {
+  const [ready, setReady] = useState(false), [uid, setUid] = useState(null), [me, setMe] = useState(null);
+  const [camps, setCamps] = useState([]), [members, setMembers] = useState([]);
+  const [tab, setTab] = useState("earn"), [toast, setToast] = useState(""), [err, setErr] = useState("");
+  const [h, setH] = useState(""), [speed, setSpeed] = useState("normal"), [count, setCount] = useState(100);
+  const [nm, setNm] = useState({ name: "", email: "", ig: "" }), [pf, setPf] = useState(null), [pw, setPw] = useState({ cur: "", next: "", again: "" });
+  const busy = useRef(false), timer = useRef(), fileRef = useRef();
+  const [dlg, setDlg] = useState(null), [inboxOpen, setInboxOpen] = useState(false), [myH, setMyH] = useState(null);
+  const [th, setTh] = useState(() => { try { return JSON.parse(localStorage.getItem("follo_th")) || { m: "dark", a: 0 }; } catch (e) { return { m: "dark", a: 0 }; } });
+  const [hasLock, setHasLock] = useState(!!localStorage.getItem(LS)), [locked, setLocked] = useState(!!localStorage.getItem(LS)), [lkf, setLkf] = useState({ a: "", b: "" });
+  const ask = (title, body, fn, okLabel = "تأكيد", danger = false) => setDlg({ title, body, fn, okLabel, danger });
+  const [sheet, setSheet] = useState(null), [ed, setEd] = useState(null), [gset, setGset] = useState({}), [abuses, setAbuses] = useState([]), gfile = useRef(), evRef = useRef();
+  const [rp, setRp] = useState({ kind: "كلام فاحش", target: "", note: "", img: "" }), [zm, setZm] = useState(localStorage.getItem("follo_zoom") === "1");
+  useEffect(() => { document.querySelector('meta[name="viewport"]').setAttribute("content", "width=device-width, initial-scale=1, viewport-fit=cover" + (zm ? "" : ", maximum-scale=1, user-scalable=no")); localStorage.setItem("follo_zoom", zm ? "1" : "0"); }, [zm]);
+  useEffect(() => { if (!uid) return; return db.collection("settings").doc("group").onSnapshot(s => setGset(s.exists ? s.data() : {}), () => {}); }, [uid]);
+  useEffect(() => { if (uid !== ADMIN) return; return db.collection("abuse").orderBy("at", "desc").limit(50).onSnapshot(s => setAbuses(s.docs.map(d => ({ id: d.id, ...d.data() }))), () => {}); }, [uid]);
+  const [sub, setSub] = useState("news"), [posts, setPosts] = useState([]), [news, setNews] = useState("");
+  const [chats, setChats] = useState([]), [chat, setChat] = useState(null), [msgs, setMsgs] = useState([]), [fq, setFq] = useState(""), [draft, setDraft] = useState(""), endRef = useRef();
+  useEffect(() => { if (!uid) return; return db.collection("chats").where("uids", "array-contains", auth.currentUser.uid).onSnapshot(s => setChats(s.docs.map(d => ({ id: d.id, ...d.data() }))), () => {}); }, [uid]);
+  useEffect(() => { if (!uid || !(uid === ADMIN || (me && me.group))) return; return db.collection("gmsgs").orderBy("at").limitToLast(100).onSnapshot(s => setPosts(s.docs.map(d => ({ id: d.id, ...d.data() }))), () => {}); }, [uid, me && me.group]);
+  useEffect(() => { if (!chat || chat.group) { setMsgs([]); return; } return db.collection("chats").doc(chat.id).collection("msgs").orderBy("at").limitToLast(100).onSnapshot(s => setMsgs(s.docs.map(d => ({ id: d.id, ...d.data() }))), () => {}); }, [chat && chat.id]);
+  useEffect(() => {
+    if (!chat || chat.group || !msgs.length) return;
+    const l = msgs[msgs.length - 1], mu = auth.currentUser.uid, cur = chats.find(c => c.id === chat.id);
+    if (l.from !== mu && ((cur && cur.seen && cur.seen[mu]) || 0) < l.at) db.collection("chats").doc(chat.id).update({ ["seen." + mu]: l.at }).catch(() => {});
+  }, [msgs, chat && chat.id, chats]);
+  useEffect(() => { endRef.current && endRef.current.scrollIntoView(); }, [msgs, posts, chat]);
+  useEffect(() => { if (!me || !me.ig) return; db.collection("directory").doc(me.ig.toLowerCase()).set({ uid: auth.currentUser.uid, name: me.name }).catch(() => {}); }, [me && me.ig, me && me.name]);
+  useEffect(() => { applyTheme(th); localStorage.setItem("follo_th", JSON.stringify(th)); }, [th]);
+  const [lb, setLb] = useState(null), [lbBy, setLbBy] = useState("lifetime"), lbAt = useRef({}), lbSig = useRef("");
+  useEffect(() => {
+    if (!me || !myH || me.email === ADMIN) return;
+    const t = (me.confirmedIds || []).length, sig = [myH, me.name, me.lifetime || 0, t].join("|");
+    if (lbSig.current === sig) return;
+    lbSig.current = sig;
+    db.collection("leaderboard").doc(myH).set({ uid: myH, name: me.name, lifetime: me.lifetime || 0, tasks: t }).catch(() => { lbSig.current = ""; });
+  }, [myH, me && me.name, me && me.lifetime, me && me.confirmedIds && me.confirmedIds.length]);
+  useEffect(() => {
+    if (tab !== "top" || !uid) return;
+    const c = lbAt.current[lbBy];
+    if (c && Date.now() - c.t < 60000) { setLb(c.rows); return; }
+    let dead = false; setLb(null);
+    db.collection("leaderboard").orderBy(lbBy, "desc").limit(20).get()
+      .then(s => { const rows = s.docs.map(d => d.data()); lbAt.current[lbBy] = { t: Date.now(), rows }; if (!dead) setLb(rows); })
+      .catch(() => { if (!dead) setLb(false); });
+    return () => { dead = true; };
+  }, [tab, lbBy, uid]);
+  useEffect(() => { if (!uid) { setMyH(null); return; } setMyH(auth.currentUser.uid); }, [uid]);
+  useEffect(() => { if (me && !me.uid) db.collection("users").doc(me.email).update({ uid: auth.currentUser.uid }).catch(() => {}); }, [me && me.uid, me && me.email]);
+  useEffect(() => {
+    let t = 0;
+    const f = () => { if (document.hidden) t = Date.now(); else if (localStorage.getItem(LS) && t && Date.now() - t > 30000) setLocked(true); };
+    document.addEventListener("visibilitychange", f); return () => document.removeEventListener("visibilitychange", f);
+  }, []);
+
+  const notify = m => { setToast(m); clearTimeout(timer.current); timer.current = setTimeout(() => setToast(""), 2400); };
+  const run = async (fn, ok) => { try { await fn(); if (ok) notify(ok); } catch (e) { notify("تعذّر تنفيذ العملية، تحقق من اتصالك"); } };
+
+  useEffect(() => auth.onAuthStateChanged(u => { setUid(u ? key(u.email) : null); setReady(true); }), []);
+  useEffect(() => {
+    if (!uid) { setMe(null); return; }
+    return db.collection("users").doc(uid).onSnapshot(s => {
+      if (s.exists) setMe({ ...s.data(), email: uid });
+      else if (!busy.current) { auth.signOut(); setErr("هذا الحساب غير مسجّل في FOLLO"); }
+    });
+  }, [uid]);
+  useEffect(() => {
+    if (!uid) return;
+    const a = db.collection("campaigns").orderBy("createdAt", "desc").onSnapshot(s => setCamps(s.docs.map(d => ({ id: d.id, ...d.data() }))));
+    const b = uid === ADMIN ? db.collection("users").onSnapshot(s => setMembers(s.docs.map(d => d.data()))) : () => {};
+    return () => { a(); b(); };
+  }, [uid]);
+
+  useEffect(() => {
+    if (!me || !myH) return;
+    const xp = calcXP(me, camps.filter(c => c.ownerUid === myH || c.ownerEmail === me.email).length), L = calcLevel(xp).i, k = "follo_lv_" + me.email;
+    let old = null; try { old = localStorage.getItem(k); } catch (e) {}
+    if (old !== null && L > +old) notify("🎉 ترقية! أصبحت مستوى " + LEVELS[L].n);
+    try { localStorage.setItem(k, String(Math.max(L, +old || 0))); } catch (e) {}
+  }, [me && me.confirmedIds && me.confirmedIds.length, camps.length, myH]);
+
+  if (!ready) return <div className="app" />;
+  if (!me) return <Login busy={busy} err={err} setErr={setErr} />;
+  if (!myH) return <div className="app" />;
+  if (locked) return <Lock onOpen={() => setLocked(false)} onForgot={() => { localStorage.removeItem(LS); setHasLock(false); setLocked(false); auth.signOut(); }} />;
+  const isAdmin = me.email === ADMIN, inbox = me.inbox || [];
+  const isMine = c => c.ownerUid === myH || c.ownerEmail === me.email, xid = x => x.uid || x.email;
+  if (!me.followed && !isAdmin) return (
+    <div className="app" style={{ justifyContent: "center", alignItems: "center", padding: 24, textAlign: "center" }}>
+      <Logo size={120} />
+      <h2 style={{ margin: "18px 0 8px" }}>خطوة أخيرة</h2>
+      <p className="sm" style={{ fontSize: 14, marginBottom: 6 }}>تابع حساب FOLLO الرسمي على انستقرام للدخول</p>
+      <p style={{ color: "#38b6ff", fontWeight: 800, marginBottom: 22 }}>@{ADMIN_IG}</p>
+      <button className="btn" onClick={() => openIG(ADMIN_IG)}>فتح حساب انستقرام</button>
+      <button className="btn2" style={{ width: "100%", padding: 13, marginTop: 10 }} onClick={() => run(() => db.collection("users").doc(me.email).update({ followed: true }))}>تابعت ✓ ادخل</button>
+      <button className="sm" style={{ marginTop: 18, background: "none", border: 0, color: "var(--sub)" }} onClick={() => auth.signOut()}>رجوع</button>
+    </div>
+  );
+
+  const coins = isAdmin ? "∞" : me.coins;
+  const cost = isAdmin ? 0 : SPEED[speed] * count / 100;
+  const earn = camps.filter(c => !isMine(c) && c.confirmers.length < c.target && !(me.confirmedHandles || []).includes(c.handle.toLowerCase()))
+    .sort((a, b) => RANK[b.speed] - RANK[a.speed] || b.createdAt - a.createdAt);
+  const mine = camps.filter(isMine);
+  const tasksDone = (me.confirmedIds || []).length, xp = calcXP(me, mine.length), lv = calcLevel(xp);
+  const badgeOK = BADGES.filter(b => b.f(tasksDone, mine.length, me));
+  const today = dayNo(), lastDay = me.lastDay || 0, doneToday = me.doneDay === today ? (me.doneToday || 0) : 0;
+  const claimed = me.tkDay === today ? (me.tkClaimed || []) : [], canDaily = lastDay < today;
+  const nextStreak = lastDay === today - 1 ? (me.streak || 0) + 1 : 1, curStreak = lastDay >= today - 1 ? (me.streak || 0) : 0;
+  const claimDaily = () => { const r = dailyReward(nextStreak); run(() => db.collection("users").doc(me.email).update({ coins: FV.increment(r), lifetime: FV.increment(r), lastDay: today, streak: nextStreak }), `🎁 +${r} عملات! مكافأة اليوم`); };
+  const claimTask = t => run(() => db.collection("users").doc(me.email).update({ coins: FV.increment(t.r), lifetime: FV.increment(t.r), tkDay: today, tkClaimed: [...claimed, t.id] }), `✅ +${t.r} عملات! أكملت المهمة`);
+  const reported = camps.flatMap(c => c.confirmers.filter(x => x.status === "reported").map(x => ({ c, x })));
+  const others = members.filter(m => m.email !== ADMIN);
+  const lbVal = r => r[lbBy] || 0, lbIdx = Array.isArray(lb) ? lb.findIndex(r => r.uid === myH) : -1;
+  const tabs = [["earn", "coin", "كسب"], ["promote", "rocket", "ترويج"], ["top", "trophy", "المتصدرون"], ["reports", "flag", "شكاوى"], ["community", "chat", "المجتمع"]].concat(isAdmin ? [["admin", "shield", "الإدارة"]] : []);
+
+  const confirmFollow = c => run(async () => {
+    const b = db.batch();
+    b.update(db.collection("users").doc(me.email), { coins: FV.increment(10), lifetime: FV.increment(10), confirmedIds: FV.arrayUnion(c.id), confirmedHandles: FV.arrayUnion(c.handle.toLowerCase()), doneDay: today, doneToday: doneToday + 1 });
+    b.update(db.collection("campaigns").doc(c.id), { confirmers: FV.arrayUnion({ uid: myH, name: me.name, ig: me.ig || "", status: "pending" }) });
+    await b.commit();
+  }, "+10 عملات! تم تأكيد المتابعة");
+
+  const submit = () => {
+    const hd = h.replace("@", "").trim();
+    if (!validIG(hd)) return notify("اسم الحساب غير صالح");
+    if (me.coins < cost) return notify("رصيدك غير كافٍ");
+    run(async () => {
+      const b = db.batch();
+      if (!isAdmin) b.update(db.collection("users").doc(me.email), { coins: FV.increment(-cost) });
+      b.set(db.collection("campaigns").doc(), { ownerUid: myH, ownerName: me.name, handle: hd, speed, target: count, confirmers: [], createdAt: Date.now() });
+      await b.commit();
+      setH(""); setTab("earn");
+    }, "تم إطلاق حملتك!");
+  };
+
+  const judge = (c, email, ok) => run(() => db.collection("campaigns").doc(c.id).update({
+    confirmers: c.confirmers.map(x => xid(x) === email ? { ...x, status: ok ? "verified" : "reported" } : x)
+  }), ok ? "تم التوثيق" : "تم الإبلاغ، سيطبّق الأدمن الخصم");
+
+  const emailOf = async x => x.email || (members.find(m => m.uid === x.uid) || {}).email || null;
+  const penalize = (c, x) => ask("تطبيق الخصم والإنذار", `سيُخصم 100 عملة من «${x.name}» ويُسجَّل عليه إنذار، وسيصله إشعار بذلك.`, () => run(async () => {
+    const email = await emailOf(x); if (!email) throw new Error("no user");
+    const b = db.batch();
+    b.update(db.collection("users").doc(email), { coins: FV.increment(-100), strikes: FV.increment(1), inbox: FV.arrayUnion({ id: Date.now(), at: Date.now(), text: `تم خصم 100 عملة وتسجيل إنذار بسبب بلاغ عدم المتابعة على حملة @${c.handle}.` }) });
+    b.update(db.collection("campaigns").doc(c.id), { confirmers: c.confirmers.map(y => xid(y) === xid(x) ? { ...y, status: "penalized" } : y) });
+    await b.commit();
+  }, "تم تطبيق الخصم والإنذار"), "تطبيق الخصم", true);
+
+  const form = pf || { name: me.name, ig: me.ig || "" };
+  const saveProfile = () => {
+    const name = form.name.trim(), ig = form.ig.replace("@", "").trim();
+    if (!name) return notify("أدخل اسمك");
+    if (!validIG(ig)) return notify("اسم حسابك على انستقرام غير صالح");
+    run(async () => { if (me.ig && me.ig.toLowerCase() !== ig.toLowerCase()) db.collection("directory").doc(me.ig.toLowerCase()).delete().catch(() => {}); await db.collection("users").doc(me.email).update({ name, ig }); setPf(null); }, "تم حفظ التغييرات");
+  };
+  const changePass = async () => {
+    if (pw.next.length < 6) return notify("كلمة المرور الجديدة 6 أحرف فأكثر");
+    if (pw.next !== pw.again) return notify("كلمتا المرور غير متطابقتين");
+    try {
+      const u = auth.currentUser;
+      await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pw.cur));
+      await u.updatePassword(pw.next);
+      setPw({ cur: "", next: "", again: "" });
+      notify("تم تغيير كلمة المرور");
+    } catch (e) { notify(e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" ? "كلمة المرور الحالية غير صحيحة" : msg(e)); }
+  };
+
+  const joinGroup = v => run(() => db.collection("users").doc(me.email).update({ group: v }), v ? "تم الانضمام إلى المجموعة" : null);
+  const postNews = () => { const t = news.trim(); if (!t) return; run(async () => { await db.collection("announcements").add({ text: t, at: Date.now(), by: me.name }); setNews(""); }, "تم النشر"); };
+  const delNews = p => ask("حذف المنشور", "سيُحذف هذا المنشور من المجموعة لدى الجميع.", () => run(() => db.collection("announcements").doc(p.id).delete(), "تم الحذف"), "حذف", true);
+  const startChat = async () => {
+    const id = fq.replace("@", "").trim().toLowerCase();
+    if (!validIG(id)) return notify("اسم الحساب غير صالح");
+    if (me.ig && id === me.ig.toLowerCase()) return notify("هذا حسابك أنت");
+    try {
+      const d = await db.collection("directory").doc(id).get();
+      if (!d.exists) return notify("لم نجد عضواً بهذا الحساب");
+      const a = auth.currentUser.uid, f = d.data(), cid = [a, f.uid].sort().join("_");
+      await db.collection("chats").doc(cid).set({ uids: [a, f.uid], names: { [a]: me.name, [f.uid]: f.name } }, { merge: true });
+      setFq(""); setChat({ id: cid, name: f.name, other: f.uid });
+    } catch (e) { notify("تعذّر فتح المحادثة"); }
+  };
+  const sendMsg = () => {
+    const t = draft.trim(); if (!t || !chat) return; setDraft("");
+    if (ed) { const m = ed; setEd(null); run(() => msgRef(m).update({ text: t, edited: true }), "تم تعديل الرسالة"); return; }
+    if (chat.group) { run(() => db.collection("gmsgs").add({ text: t, at: Date.now(), uid: auth.currentUser.uid, name: me.name })); return; }
+    run(async () => {
+      const b = db.batch(), now = Date.now(), ref = db.collection("chats").doc(chat.id);
+      b.set(ref.collection("msgs").doc(), { from: auth.currentUser.uid, text: t, at: now });
+      b.update(ref, { last: t.slice(0, 80), at: now, lastFrom: auth.currentUser.uid });
+      await b.commit();
+    });
+  };
+  const myChats = [...chats].sort((x, y) => (y.at || 0) - (x.at || 0));
+  const myUid = auth.currentUser.uid, curChat = chat ? chats.find(c => c.id === chat.id) || {} : {}, oseen = (curChat.seen || {})[chat && chat.other] || 0;
+  const isUnread = c => c.lastFrom && c.lastFrom !== myUid && (c.at || 0) > ((c.seen || {})[myUid] || 0);
+  const unreadAny = myChats.some(isUnread);
+  const lst = (chat && chat.group ? posts : msgs).filter(m => !(m.hiddenFor || []).includes(myUid)), lastG = posts[posts.length - 1], canWrite = isAdmin || !!me.canPost;
+  const delGm = m => ask("حذف الرسالة", "ستُحذف هذه الرسالة من المجموعة لدى الجميع.", () => run(() => db.collection("gmsgs").doc(m.id).delete()), "حذف", true);
+  const setPost = (m, v) => run(() => db.collection("users").doc(m.email).update({ canPost: v }), v ? "تم السماح له بالكتابة في المجموعة" : "تم إلغاء إذن الكتابة");
+  const fmtT = t => new Date(t).toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" });
+  const dayL = t => { const d = new Date(t), n = new Date(); return d.toDateString() === n.toDateString() ? "اليوم" : new Date(n - 864e5).toDateString() === d.toDateString() ? "أمس" : d.toLocaleDateString("ar"); };
+  const mineMsg = m => (m.from || m.uid) === myUid;
+  const msgRef = m => chat.group ? db.collection("gmsgs").doc(m.id) : db.collection("chats").doc(chat.id).collection("msgs").doc(m.id);
+  const delMe = m => run(() => msgRef(m).update({ hiddenFor: FV.arrayUnion(myUid) }), "تم الحذف من عندك");
+  const delAll = m => ask("الحذف عند الجميع", "ستُحذف الرسالة عند جميع الأطراف.", () => run(() => (isAdmin && chat.group && !mineMsg(m)) ? msgRef(m).delete() : msgRef(m).update({ deleted: true, text: "" }), "تم حذف الرسالة"), "حذف", true);
+  const startEdit = m => { setEd(m); setDraft(m.text); };
+  const reportMsg = m => ask("الإبلاغ عن الرسالة", "سيصل إلى الأدمن نص الرسالة وآخر 10 رسائل من هذه المحادثة للمراجعة.", () => run(() => db.collection("abuse").add({ byUid: myUid, byName: me.name, kind: "رسالة مُبلَّغ عنها", target: chat.group ? (m.name || "") : chat.name, note: (m.text || "").slice(0, 300), ctx: lst.slice(-10).map(x => ({ n: mineMsg(x) ? me.name : (chat.group ? x.name : chat.name), t: x.deleted ? "(محذوفة)" : (x.text || "").slice(0, 300), at: x.at })), at: Date.now(), status: "open" }), "تم إرسال البلاغ للأدمن"), "إبلاغ", true);
+  const pickGroupPhoto = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; const img = await shrink(f, 200, .8, true); run(() => db.collection("settings").doc("group").set({ photo: img }, { merge: true }), "تم تحديث صورة المجموعة"); };
+  const pickEvidence = async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    let q = .6, d = await shrink(f, 900, q); while (d.length > 240000 && q > .25) { q -= .1; d = await shrink(f, 900, q); }
+    if (d.length > 240000) return notify("الصورة كبيرة جداً"); setRp(r => ({ ...r, img: d }));
+  };
+  const sendReport = () => {
+    if (!rp.note.trim() && !rp.img) return notify("اكتب وصفاً أو أرفق صورة");
+    run(async () => {
+      const o = { byUid: myUid, byName: me.name, kind: rp.kind, target: rp.target.replace("@", "").trim().slice(0, 60), note: rp.note.trim().slice(0, 500), at: Date.now(), status: "open" };
+      if (rp.img) o.img = rp.img;
+      await db.collection("abuse").add(o); setRp({ kind: "كلام فاحش", target: "", note: "", img: "" });
+    }, "تم إرسال بلاغك وسيراجعه الأدمن");
+  };
+  const resolveAb = a => run(() => db.collection("abuse").doc(a.id).update({ status: "resolved" }), "تمت المعالجة");
+  const delAb = a => ask("حذف البلاغ", "سيُحذف هذا البلاغ نهائياً.", () => run(() => db.collection("abuse").doc(a.id).delete(), "تم الحذف"), "حذف", true);
+  const adjust = (email, d, why) => run(async () => {
+    const ref = db.collection("users").doc(email);
+    await db.runTransaction(async t => {
+      const cur = (await t.get(ref)).data().coins || 0, n = Math.min(Math.abs(d), d < 0 ? cur : Infinity), upd = { coins: cur + Math.sign(d) * n };
+      if (why) upd.inbox = FV.arrayUnion({ id: Date.now(), at: Date.now(), text: (d < 0 ? `تم خصم ${n} عملة من رصيدك.` : `تمت إضافة ${n} عملة إلى رصيدك.`) + ` السبب: ${why}` });
+      t.update(ref, upd);
+    });
+  }, d > 0 ? "تم منح العملات" : "تم خصم العملات");
+  const remove = m => ask("حذف العضو", `سيتم حذف حساب «${m.name}» نهائياً من FOLLO ولا يمكن التراجع عن ذلك.`, () => run(async () => { await db.collection("users").doc(m.email).delete(); if (m.uid) db.collection("leaderboard").doc(m.uid).delete().catch(() => {}); }, "تم حذف الحساب"), "حذف", true);
+  const scrub = () => run(async () => {
+    const un = e => (members.find(m => m.email === e) || {}).uid;
+    let skipped = 0;
+    for (const c of camps) {
+      if (!c.ownerEmail && !c.confirmers.some(x => x.email)) continue;
+      const conf = c.confirmers.map(x => x.email ? (un(x.email) ? { uid: un(x.email), name: x.name, ig: x.ig || "", status: x.status } : null) : x), ou = c.ownerEmail ? un(c.ownerEmail) : c.ownerUid;
+      if (conf.includes(null) || !ou) { skipped++; continue; }
+      await db.collection("campaigns").doc(c.id).update({ ownerUid: ou, ownerEmail: FV.delete(), confirmers: conf });
+    }
+    notify(skipped ? `تم التنظيف، وبقيت ${skipped} حملة يلزم أن يفتح أصحابها التطبيق أولاً ثم أعد المحاولة` : "تم تنظيف البيانات القديمة");
+  });
+  const clearInbox = () => run(() => db.collection("users").doc(me.email).update({ inbox: [] })).then(() => setInboxOpen(false));
+  const pickPhoto = e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    const im = new Image();
+    im.onload = () => { const z = 160, c = document.createElement("canvas"); c.width = c.height = z; const k = Math.max(z / im.width, z / im.height), w = im.width * k, hh = im.height * k; c.getContext("2d").drawImage(im, (z - w) / 2, (z - hh) / 2, w, hh); URL.revokeObjectURL(im.src); run(() => db.collection("users").doc(me.email).update({ photo: c.toDataURL("image/jpeg", .8) }), "تم تحديث الصورة"); };
+    im.src = URL.createObjectURL(f);
+  };
+  const setLock = async () => {
+    if (lkf.a.length < 4) return notify("كلمة القفل 4 أحرف فأكثر");
+    if (lkf.a !== lkf.b) return notify("كلمتا القفل غير متطابقتين");
+    localStorage.setItem(LS, await sha(lkf.a)); setHasLock(true); setLkf({ a: "", b: "" }); notify("تم تفعيل قفل التطبيق");
+  };
+  const unsetLock = () => ask("إيقاف القفل", "لن يطلب التطبيق كلمة قفل عند فتحه بعد الآن.", () => { localStorage.removeItem(LS); setHasLock(false); notify("تم إيقاف القفل"); }, "إيقاف");
+
+  const addMember = async () => {
+    const k = key(nm.email), ig = nm.ig.replace("@", "").trim();
+    if (!k.includes("@") || !nm.name.trim()) return notify("أدخل الاسم والبريد");
+    if (ig && !validIG(ig)) return notify("اسم الحساب غير صالح");
+    const ref = db.collection("users").doc(k);
+    if ((await ref.get()).exists) return notify("هذا البريد مسجّل مسبقاً");
+    await run(async () => {
+      await ref.set({ email: k, name: nm.name.trim(), ig, coins: 0, lifetime: 0, strikes: 0, followed: false, confirmedIds: [], confirmedHandles: [] });
+      setNm({ name: "", email: "", ig: "" });
+    }, "تمت الإضافة. يسجّل العضو بهذا البريد من هاتفه");
+  };
+
+  return (
+    <div className="app">
+      {toast && <div className="toast">{toast}</div>}
+      {chat && <div className="chatv">
+        <div className="chh">
+          <button className="btn2" style={{ padding: "8px 10px" }} onClick={() => setChat(null)} aria-label="رجوع"><Ico n="back" s={18} /></button>
+          {chat.group ? <span onClick={() => isAdmin && gfile.current.click()} style={{ cursor: isAdmin ? "pointer" : "default", display: "flex" }}><GAv photo={gset.photo} size={40} /></span> : <Av u={{ name: chat.name }} size={40} />}<input ref={gfile} type="file" accept="image/*" hidden onChange={pickGroupPhoto} />
+          <div className="grow"><b>{chat.name}</b><div className="sm">{chat.group ? (isAdmin ? "مجموعة · اضغط الصورة لتغييرها" : "مجموعة · الكتابة للمدير والمسموح لهم") : "محادثة خاصة"}</div></div>
+        </div>
+        <div className="chm">
+          {lst.length === 0 && <div className="dsep">{chat.group ? "لا توجد رسائل بعد" : "ابدأ المحادثة بأول رسالة"}</div>}
+          {lst.map((m, i) => { const mn = (m.from || m.uid) === myUid, nw = i === 0 || dayL(lst[i - 1].at) !== dayL(m.at), sn = oseen >= m.at; return <React.Fragment key={m.id}>
+            {nw && <div className="dsep">{dayL(m.at)}</div>}
+            <div className="bb" onClick={() => setSheet(m)} style={{ cursor: "pointer", alignSelf: mn ? "flex-start" : "flex-end", background: mn ? "var(--g)" : "var(--pop)", color: mn ? "#06141A" : "var(--tx)", borderStartStartRadius: mn ? 4 : undefined, borderStartEndRadius: mn ? undefined : 4 }}>{chat.group && !mn && <div style={{ fontSize: 12, fontWeight: 700, color: "var(--a1)", marginBottom: 2 }}>{m.name}</div>}{m.deleted ? <i style={{ opacity: .7 }}>تم حذف هذه الرسالة</i> : m.text}<span className="mt">{m.edited && !m.deleted && "معدّلة"}{fmtT(m.at)}{mn && !chat.group && <span style={{ color: sn ? "#1D6FF2" : "inherit", display: "flex" }}><Ico n={sn ? "check2" : "check"} s={14} /></span>}</span></div>
+          </React.Fragment>; })}
+          <div ref={endRef} />
+        </div>
+        {chat.group && !canWrite ? <div className="chb" style={{ justifyContent: "center" }}><span className="sm">الكتابة في المجموعة للمدير والأعضاء المسموح لهم فقط</span></div> : <div className="chb" style={{ flexWrap: "wrap" }}>{ed && <div className="sm" style={{ width: "100%", display: "flex", justifyContent: "space-between" }}><span>تعديل الرسالة</span><button className="sm" style={{ background: "none", border: 0, color: "var(--a1)" }} onClick={() => { setEd(null); setDraft(""); }}>إلغاء</button></div>}
+          <input className="in" placeholder="اكتب رسالة" value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => e.key === "Enter" && sendMsg()} />
+          <button className="snd" onClick={sendMsg} aria-label="إرسال"><span style={{ display: "flex", transform: "scaleX(-1)" }}><Ico n="rocket" s={20} /></span></button>
+        </div>}
+      </div>}
+      {me.group === undefined && <div className="ov"><div className="dlg">
+        <div className="ibox nrm"><Ico n="chat" s={22} /></div>
+        <h3>الانضمام إلى مجموعة FOLLO</h3>
+        <p>انضم لتصلك آخر المستجدات والإعلانات الخاصة بالتطبيق. يمكنك تغيير قرارك لاحقاً من تبويب المجتمع.</p>
+        <div className="acts"><button className="btn2" onClick={() => joinGroup(false)}>لا، شكراً</button><button className="btn2" style={{ background: "var(--g)", color: "#06141A", border: 0 }} onClick={() => joinGroup(true)}>نعم، انضم</button></div>
+      </div></div>}
+      {sheet && (() => {
+        const m = sheet, mn = mineMsg(m), close = () => setSheet(null);
+        const B = ({ children, fn, danger }) => <button className={"btn2" + (danger ? " danger" : "")} style={{ width: "100%", padding: 13, marginBottom: 8 }} onClick={() => { close(); fn(); }}>{children}</button>;
+        return <div className="ov" style={{ alignItems: "flex-end" }} onClick={close}><div className="dlg" onClick={e => e.stopPropagation()}>
+          {mn && !m.deleted && <B fn={() => startEdit(m)}>تعديل الرسالة</B>}
+          <B fn={() => delMe(m)}>حذف عندي</B>
+          {!m.deleted && (mn || (isAdmin && chat.group)) && <B danger fn={() => delAll(m)}>حذف عند الجميع</B>}
+          {!mn && !m.deleted && <B danger fn={() => reportMsg(m)}>إبلاغ عن الرسالة</B>}
+          <button className="btn2" style={{ width: "100%", padding: 13 }} onClick={close}>إلغاء</button>
+        </div></div>;
+      })()}
+      {dlg && <div className="ov" onClick={() => setDlg(null)}><div className="dlg" onClick={e => e.stopPropagation()}>
+        <div className={"ibox" + (dlg.danger ? "" : " nrm")}><Ico n={dlg.danger ? "warn" : "info"} s={22} /></div>
+        <h3>{dlg.title}</h3><p>{dlg.body}</p>
+        <div className="acts"><button className="btn2" onClick={() => setDlg(null)}>إلغاء</button><button className={"btn2" + (dlg.danger ? " dng" : "")} style={dlg.danger ? undefined : { background: "var(--g)", color: "#06141A", border: 0 }} onClick={() => { const f = dlg.fn; setDlg(null); f(); }}>{dlg.okLabel}</button></div>
+      </div></div>}
+      {inboxOpen && <div className="ov" onClick={() => setInboxOpen(false)}><div className="dlg" onClick={e => e.stopPropagation()}>
+        <h3>الإشعارات</h3>
+        {inbox.length === 0 ? <p>لا توجد إشعارات.</p> : [...inbox].reverse().map(m => <div className="msg" key={m.id}>{m.text}<div className="sm">{new Date(m.at).toLocaleString("ar")}</div></div>)}
+        <div className="acts"><button className="btn2" onClick={() => setInboxOpen(false)}>إغلاق</button>{inbox.length > 0 && <button className="btn2 danger" onClick={clearInbox}>مسح الكل</button>}</div>
+      </div></div>}
+      <header className="top">
+        <button className="who" onClick={() => setTab("profile")} aria-label="حسابي"><Av u={me} size={40} /><span className="wn"><b>{me.name}</b><small>{isAdmin ? "مدير التطبيق" : lv.cur.e + " " + lv.cur.n}</small></span></button>
+        <div className="tact">
+          <span className="pill"><Ico n="coin" s={15} /> {coins}</span>
+          <button className="ib" onClick={() => setInboxOpen(true)} aria-label="الإشعارات"><Ico n="bell" s={18} />{inbox.length > 0 && <i className="dot">{inbox.length}</i>}</button>
+          <button className={"ib" + (tab === "profile" ? " on" : "")} onClick={() => setTab("profile")} aria-label="حسابي"><Ico n="user" s={18} /></button>
+        </div>
+      </header>
+
+      <div className="scroll">
+        {tab === "earn" && <>
+          <div className="card" style={{ background: "color-mix(in srgb,var(--a1) 14%,var(--card))" }}>
+            <div className="sm">إجمالي ما ربحته</div>
+            <div style={{ fontSize: 30, fontWeight: 800, margin: "2px 0 10px" }}>{isAdmin ? "∞" : me.lifetime}</div>
+            <button className="btn" onClick={() => setTab("promote")}>ترويج لحسابك</button>
+          </div>
+          {!isAdmin && <div className="card">
+            <div className="row" style={{ justifyContent: "space-between" }}>
+              <div><b>🎁 مكافأة اليوم</b><div className="sm">🔥 أيام متتالية: {curStreak}{curStreak >= 7 ? " (أعلى مكافأة)" : ""}</div></div>
+              <button className="btn2" disabled={!canDaily} style={{ opacity: canDaily ? 1 : .5 }} onClick={claimDaily}>{canDaily ? "استلم +" + dailyReward(nextStreak) : "تم الاستلام ✓"}</button>
+            </div>
+            <div className="sec" style={{ margin: "14px 2px 2px" }}>المهام اليومية · تتجدد كل يوم</div>
+            {DAILY.map(t => { const ok = doneToday >= t.need, got = claimed.includes(t.id); return <div key={t.id} style={{ marginTop: 12 }}>
+              <div className="row" style={{ justifyContent: "space-between" }}><span style={{ fontSize: 14 }}>{got ? "✅ " : ""}{t.n}</span><button className="btn2" style={{ minHeight: 32, opacity: ok && !got ? 1 : .5 }} disabled={!ok || got} onClick={() => claimTask(t)}>{got ? "مكتملة" : "+" + t.r}</button></div>
+              <div className="bar" style={{ marginTop: 6 }}><i style={{ width: Math.min(100, doneToday / t.need * 100) + "%" }} /></div>
+              <div className="sm">{Math.min(doneToday, t.need)} / {t.need}</div>
+            </div>; })}
+          </div>}
+          {earn.length === 0 && <div className="card sm" style={{ textAlign: "center", padding: 30 }}>لا توجد حملات حالياً. عد لاحقاً!</div>}
+          {earn.map(c => (
+            <div className="card" key={c.id}>
+              <div className="row" style={{ justifyContent: "space-between", marginBottom: 10 }}>
+                <div className="row grow"><span className="av">{c.handle[0].toUpperCase()}</span><div><b>@{c.handle}</b><div className="sm">{c.confirmers.length} من {c.target} متابع<span className="tag">{SPEED_AR[c.speed]}</span></div></div></div>
+                <button className="btn2" onClick={() => openIG(c.handle)} aria-label="فتح انستقرام"><Ico n="insta" s={18} /></button>
+              </div>
+              <div className="bar"><i style={{ width: Math.min(100, c.confirmers.length / c.target * 100) + "%" }} /></div>
+              <button className="btn" style={{ marginTop: 12 }} onClick={() => confirmFollow(c)}>تأكيد المتابعة (+10)</button>
+            </div>
+          ))}
+        </>}
+
+        {tab === "promote" && <>
+          <div className="h1">ترويج لحسابك</div>
+          <input className="in" placeholder="اسم حسابك على انستقرام" value={h} onChange={e => setH(e.target.value)} />
+          {Object.keys(SPEED).map(s => (
+            <button key={s} className="card" onClick={() => setSpeed(s)} style={{ width: "100%", textAlign: "start", color: "var(--tx)", cursor: "pointer", border: speed === s ? "2px solid var(--a1)" : "1px solid var(--line)" }}>
+              <b>{SPEED_AR[s]}</b> · {SPEED[s]} عملة لكل 100 متابع
+            </button>
+          ))}
+          <div className="row" style={{ marginBottom: 12 }}>
+            {[100, 200, 300].map(n => <button key={n} className="btn2" style={{ flex: 1, padding: 12, fontSize: 15, border: count === n ? "2px solid var(--a2)" : undefined }} onClick={() => setCount(n)}>{n}</button>)}
+          </div>
+          <div className="card row" style={{ justifyContent: "space-between" }}><span className="sm">التكلفة الإجمالية</span><span className="pill">{isAdmin ? "∞" : cost}</span></div>
+          <button className="btn" onClick={submit}>بدء الترويج</button>
+        </>}
+
+        {tab === "top" && <>
+          <div className="h1">المتصدرون</div>
+          <div className="row" style={{ background: "var(--card)", borderRadius: 12, padding: 4, marginBottom: 14 }}>
+            {[["lifetime", "العملات المكتسبة"], ["tasks", "المهام المكتملة"]].map(([k, l]) => <button key={k} className="btn2" style={{ flex: 1, border: 0, background: lbBy === k ? "var(--g)" : "none", color: lbBy === k ? "#06141A" : "var(--sub)" }} onClick={() => setLbBy(k)}>{l}</button>)}
+          </div>
+          {!isAdmin && <div className="card row" style={{ justifyContent: "space-between" }}>
+            <span className="sm">ترتيبك</span>
+            <b>{lbIdx >= 0 ? "#" + (lbIdx + 1) : lb ? "خارج أول 20" : "—"} · {lbBy === "tasks" ? tasksDone : (me.lifetime || 0)}</b>
+          </div>}
+          {lb === null && [0, 1, 2, 3, 4].map(i => <div key={i} className="skl" />)}
+          {lb === false && <div className="card sm empty">تعذّر تحميل الترتيب. تحقق من اتصالك ثم أعد فتح الصفحة.</div>}
+          {lb && lb.length === 0 && <div className="card sm empty">لا يوجد أعضاء في الترتيب بعد.</div>}
+          {lb && lb.length > 0 && <>
+            <div className="pod">{[1, 0, 2].map(i => { const r = lb[i]; return r
+              ? <div key={i} className={"p" + (i + 1) + (r.uid === myH ? " me" : "")}>
+                  <Av u={{ name: r.name }} size={i === 0 ? 54 : 46} />
+                  <b>{r.name}</b>
+                  <div className="col"><span>{["🥇", "🥈", "🥉"][i]}</span><strong>{lbVal(r)}</strong></div>
+                </div>
+              : <div key={i} />; })}</div>
+            {lb.slice(3).map((r, i) => <div key={r.uid} className={"rk" + (r.uid === myH ? " me" : "")}>
+              <span className="n">{i + 4}</span><Av u={{ name: r.name }} size={38} />
+              <div className="grow"><b>{r.name}</b></div>
+              <span className="pill"><Ico n={lbBy === "tasks" ? "check" : "coin"} s={14} /> {lbVal(r)}</span>
+            </div>)}
+          </>}
+          <div className="sm" style={{ marginTop: 14 }}>يظهر اسمك وأرباحك وعدد مهامك فقط. يتحدّث ترتيبك عند فتح التطبيق، وتُحفظ القائمة دقيقة لتخفيف الحمل.</div>
+        </>}
+
+        {tab === "reports" && <>
+          <div className="h1">الشكاوى</div>
+          <div className="card">
+            <b>إبلاغ عن إساءة</b><div className="sm" style={{ margin: "2px 0 10px" }}>أبلغ عن كلام فاحش أو استفزاز وأرفق صورة كدليل. يراجعه الأدمن.</div>
+            <div className="row" style={{ marginBottom: 10 }}>{["كلام فاحش", "استفزاز", "أخرى"].map(k => <button key={k} className="btn2" style={{ flex: 1, padding: "8px 4px", border: rp.kind === k ? "2px solid var(--a1)" : undefined }} onClick={() => setRp({ ...rp, kind: k })}>{k}</button>)}</div>
+            <input className="in" placeholder="حساب المُبلَّغ عنه (اختياري)" value={rp.target} onChange={e => setRp({ ...rp, target: e.target.value })} />
+            <textarea className="in" rows={3} placeholder="صف ما حدث" style={{ resize: "none" }} value={rp.note} onChange={e => setRp({ ...rp, note: e.target.value })} />
+            {rp.img && <img src={rp.img} alt="" style={{ width: "100%", borderRadius: 12, marginBottom: 10 }} />}
+            <div className="row"><button className="btn2" style={{ flex: 1, padding: 12 }} onClick={() => evRef.current.click()}>{rp.img ? "تغيير الصورة" : "إرفاق صورة"}</button>{rp.img && <button className="btn2 danger" onClick={() => setRp({ ...rp, img: "" })}>إزالة</button>}</div>
+            <input ref={evRef} type="file" accept="image/*" hidden onChange={pickEvidence} />
+            <button className="btn" style={{ marginTop: 12 }} onClick={sendReport}>إرسال البلاغ</button>
+          </div>
+          <div className="sec">متابعات حملاتك</div>
+          {mine.length === 0 && <div className="card sm" style={{ textAlign: "center", padding: 30 }}>لم تنشئ أي حملة بعد</div>}
+          {mine.map(c => (
+            <div key={c.id} style={{ marginBottom: 14 }}>
+              <div className="sm" style={{ margin: "6px 0" }}>@{c.handle} · {c.confirmers.length} من {c.target}</div>
+              {c.confirmers.map(x => (
+                <div className="card" key={xid(x)}>
+                  <div className="row" style={{ justifyContent: "space-between", marginBottom: x.status === "pending" ? 10 : 0 }}>
+                    <div>
+                      <button onClick={() => x.ig && openIG(x.ig)} style={{ background: "none", border: 0, color: "var(--tx)", fontWeight: 700, cursor: "pointer", padding: 0 }}>{x.ig ? "@" + x.ig : "بلا حساب"}</button>
+                      <div className="sm">{x.name}</div>
+                    </div>
+                    <span className="sm">{STATUS_AR[x.status]}</span>
+                  </div>
+                  {x.status === "pending" && <div className="row">
+                    <button className="btn2" style={{ flex: 1 }} onClick={() => judge(c, xid(x), true)}>نعم، تابعني</button>
+                    <button className="btn2" style={{ flex: 1, color: "#FF5C5C" }} onClick={() => judge(c, xid(x), false)}>إبلاغ</button>
+                  </div>}
+                </div>
+              ))}
+            </div>
+          ))}
+        </>}
+
+        {tab === "profile" && <>
+          <div className="hero">
+            <Av u={me} size={76} />
+            <b style={{ fontSize: 18 }}>{me.name}{isAdmin && <span className="tag">مدير</span>}</b>
+            <div className="sm">{me.email}</div>
+          </div>
+          <div className="stats">
+            <div><b>{coins}</b><span>الرصيد</span></div>
+            <div><b>{isAdmin ? "∞" : me.lifetime}</b><span>إجمالي الأرباح</span></div>
+            <div><b>{me.strikes || 0}</b><span>الإنذارات</span></div>
+          </div>
+          <div className="lvl">
+            <div className="top2">
+              <span className="em">{lv.cur.e}</span>
+              <div className="grow"><b style={{ fontSize: 17 }}>مستوى {lv.cur.n}</b><div className="sm">{xp} XP{lv.nxt ? " — يتبقى " + lv.left + " XP للمستوى " + lv.nxt.n : " — وصلت لأعلى مستوى"}</div></div>
+            </div>
+            <div className="bar"><i style={{ width: lv.pct + "%" }} /></div>
+            <div className="sm" style={{ marginTop: 8 }}>كل مهمة مؤكدة = 10 XP، وكل حملة تنشئها = 25 XP.</div>
+          </div>
+          <div className="stats">
+            <div><b>{tasksDone}</b><span>مهام مكتملة</span></div>
+            <div><b>{mine.length}</b><span>حملاتي</span></div>
+            <div><b>{badgeOK.length}/{BADGES.length}</b><span>الشارات</span></div>
+          </div>
+          <div className="sec">الشارات والإنجازات</div>
+          <div className="bdg">{BADGES.map(b => { const ok = b.f(tasksDone, mine.length, me); return (
+            <div key={b.id} className={ok ? "on" : "off"}><span className="e">{b.e}</span><b>{b.n}</b><small>{ok ? "تم الإنجاز ✓" : b.d}</small></div>
+          ); })}</div>
+          <div className="sec">الصورة الشخصية</div>
+          <div className="card row"><Av u={me} size={56} /><div className="grow row"><button className="btn2" onClick={() => fileRef.current.click()}>تغيير الصورة</button>{me.photo && <button className="btn2 danger" onClick={() => run(() => db.collection("users").doc(me.email).update({ photo: FV.delete() }), "تمت إزالة الصورة")}>إزالة</button>}</div><input ref={fileRef} type="file" accept="image/*" hidden onChange={pickPhoto} /></div>
+          <div className="sec">بيانات الحساب</div>
+          <div className="card">
+            <label className="lb">الاسم</label>
+            <input className="in" value={form.name} onChange={e => setPf({ ...form, name: e.target.value })} />
+            <label className="lb">حساب انستقرام (بدون @)</label>
+            <input className="in" value={form.ig} onChange={e => setPf({ ...form, ig: e.target.value })} />
+            <button className="btn" onClick={saveProfile}>حفظ التغييرات</button>
+          </div>
+          <div className="sec">المظهر</div>
+          <div className="card">
+            <div className="row" style={{ marginBottom: 14 }}>{[["dark", "داكن"], ["light", "فاتح"]].map(([k, l]) => <button key={k} className="btn2" style={{ flex: 1, border: th.m === k ? "2px solid var(--a1)" : undefined }} onClick={() => setTh({ ...th, m: k })}>{l}</button>)}</div>
+            <div className="row" style={{ justifyContent: "space-around" }}>{ACCS.map((a, i) => <button key={i} className={"sw" + (th.a === i ? " on" : "")} style={{ background: `linear-gradient(135deg,${a[0]},${a[2]})` }} onClick={() => setTh({ ...th, a: i })} aria-label={"لون " + (i + 1)} />)}</div>
+            <button className="btn2" style={{ width: "100%", marginTop: 14, padding: 12 }} onClick={() => setZm(!zm)}>التكبير بالإصبع: {zm ? "مفعّل" : "متوقف"}</button><div className="sm" style={{ marginTop: 6 }}>متوقف افتراضياً لتجنب تكبير الشاشة وتشوّه العرض بالخطأ.</div>
+          </div>
+          <div className="sec">الأمان والخصوصية</div>
+          <div className="card">
+            <label className="lb">بريد الدخول (Gmail)</label>
+            <input className="in" value={me.email} readOnly style={{ opacity: .7 }} />
+            <div className="sm" style={{ marginBottom: 14 }}>بريدك خاص بك، ولا يظهر لأي عضو آخر. يرى الآخرون اسمك وحسابك على انستقرام، ويظهر اسمك مع أرباحك وعدد مهامك في لوحة المتصدرين.</div>
+            <b>قفل التطبيق (اختياري)</b>
+            <div className="sm" style={{ margin: "2px 0 10px" }}>{hasLock ? "القفل مفعّل على هذا الجهاز." : "اطلب كلمة سر عند فتح التطبيق على هذا الجهاز."}</div>
+            {hasLock ? <button className="btn2 danger" style={{ width: "100%", padding: 12 }} onClick={unsetLock}>إيقاف القفل</button> : <>
+              <input className="in" type="password" placeholder="كلمة القفل" value={lkf.a} onChange={e => setLkf({ ...lkf, a: e.target.value })} />
+              <input className="in" type="password" placeholder="تأكيد كلمة القفل" value={lkf.b} onChange={e => setLkf({ ...lkf, b: e.target.value })} />
+              <button className="btn" onClick={setLock}>تفعيل القفل</button></>}
+          </div>
+          <div className="sec">كلمة مرور الحساب</div>
+          <div className="card">
+            <input className="in" type="password" placeholder="كلمة المرور الحالية" value={pw.cur} onChange={e => setPw({ ...pw, cur: e.target.value })} />
+            <input className="in" type="password" placeholder="كلمة المرور الجديدة" value={pw.next} onChange={e => setPw({ ...pw, next: e.target.value })} />
+            <input className="in" type="password" placeholder="تأكيد كلمة المرور الجديدة" value={pw.again} onChange={e => setPw({ ...pw, again: e.target.value })} />
+            <button className="btn" onClick={changePass}>تغيير كلمة المرور</button>
+          </div>
+          <button className="btn2 out" onClick={() => auth.signOut()}>تسجيل الخروج</button>
+        </>}
+
+        {tab === "community" && <>
+          <div className="h1">المجتمع</div>
+          <div className="row" style={{ background: "var(--card)", borderRadius: 12, padding: 4, marginBottom: 14 }}>
+            {[["news", "المجموعة"], ["friends", "الأصدقاء"]].map(([k, l]) => <button key={k} className="btn2" style={{ flex: 1, border: 0, background: sub === k ? "var(--g)" : "none", color: sub === k ? "#06141A" : "var(--sub)" }} onClick={() => setSub(k)}>{l}</button>)}
+          </div>
+          {sub === "news" && (me.group || isAdmin ? <>
+            <button className="crow" onClick={() => setChat({ id: "__group", group: true, name: "مجموعة FOLLO" })}>
+              <GAv photo={gset.photo} size={48} />
+              <div className="grow"><b>مجموعة FOLLO</b><div className="sm" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{lastG ? (lastG.uid === myUid ? "أنت: " : lastG.name + ": ") + (lastG.deleted ? "تم حذف رسالة" : lastG.text) : "لا توجد رسائل بعد"}</div></div>
+              <div className="sm" style={{ textAlign: "end" }}>{lastG ? (dayL(lastG.at) === "اليوم" ? fmtT(lastG.at) : dayL(lastG.at)) : ""}</div>
+            </button>
+            <div className="sm" style={{ margin: "10px 2px 14px" }}>{canWrite ? "يمكنك الكتابة في هذه المجموعة." : "الكتابة في المجموعة للمدير والأعضاء المسموح لهم فقط، ويمكنك قراءة الرسائل."}</div>
+            {!isAdmin && <button className="btn2 danger" style={{ width: "100%", padding: 12 }} onClick={() => ask("مغادرة المجموعة", "لن تصلك رسائل المجموعة بعد الآن، ويمكنك الانضمام مجدداً في أي وقت.", () => joinGroup(false), "مغادرة", true)}>مغادرة المجموعة</button>}
+          </> : <div className="card empty">
+            <b>مجموعة FOLLO</b>
+            <p className="sm" style={{ margin: "8px 0 14px" }}>انضم لتصلك رسائل التطبيق ومستجداته.</p>
+            <button className="btn" onClick={() => joinGroup(true)}>الانضمام إلى المجموعة</button>
+          </div>)}
+          {sub === "friends" && <>
+            <div className="row" style={{ marginBottom: 12 }}>
+              <input className="in" style={{ marginBottom: 0, flex: 1 }} placeholder="حساب صديقك على انستقرام لبدء محادثة" value={fq} onChange={e => setFq(e.target.value)} onKeyDown={e => e.key === "Enter" && startChat()} />
+              <button className="btn2" style={{ padding: 12 }} onClick={startChat}>ابدأ</button>
+            </div>
+            {myChats.length === 0 && <div className="card sm empty">لا توجد محادثات بعد. ابحث بحساب صديقك على انستقرام لتبدأ.</div>}
+            {myChats.map(c => {
+              const o = c.uids.find(u => u !== myUid), nm = (c.names || {})[o] || "صديق", un = isUnread(c);
+              return <button key={c.id} className="crow" onClick={() => setChat({ id: c.id, name: nm, other: o })}>
+                <Av u={{ name: nm }} size={48} />
+                <div className="grow"><b>{nm}</b><div className="sm" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", color: un ? "var(--tx)" : undefined, fontWeight: un ? 700 : 400 }}>{c.lastFrom === myUid && "أنت: "}{c.last || "محادثة جديدة"}</div></div>
+                <div className="sm" style={{ textAlign: "end" }}>{c.at ? (dayL(c.at) === "اليوم" ? fmtT(c.at) : dayL(c.at)) : ""}{un && <div><i className="dot" style={{ position: "static", display: "inline-flex", minWidth: 11, height: 11, padding: 0, marginTop: 6 }} /></div>}</div>
+              </button>;
+            })}
+          </>}
+        </>}
+
+        {tab === "admin" && isAdmin && <>
+          <div className="h1">لوحة الإدارة</div>
+          <div className="card">
+            <b>إضافة عضو جديد</b><div className="sm">يسجّل العضو لاحقاً بنفس البريد</div>
+            <input className="in" style={{ marginTop: 10 }} placeholder="اسم العضو" value={nm.name} onChange={e => setNm({ ...nm, name: e.target.value })} />
+            <input className="in" placeholder="البريد الإلكتروني" value={nm.email} onChange={e => setNm({ ...nm, email: e.target.value })} />
+            <input className="in" placeholder="اسم حسابه على انستقرام" value={nm.ig} onChange={e => setNm({ ...nm, ig: e.target.value })} />
+            <button className="btn" onClick={addMember}>إضافة</button>
+          </div>
+          <div className="sec">بلاغات الإساءة ({abuses.filter(a => a.status !== "resolved").length})</div>
+          {abuses.length === 0 && <div className="card sm empty">لا توجد بلاغات إساءة</div>}
+          {abuses.map(a => <div className="card" key={a.id} style={{ opacity: a.status === "resolved" ? .6 : 1 }}>
+            <div className="row" style={{ justifyContent: "space-between" }}><b>{a.kind}</b><span className="sm">{new Date(a.at).toLocaleString("ar")}</span></div>
+            <div className="sm" style={{ margin: "4px 0" }}>من: {a.byName}{a.target && ` · ضد: ${a.target}`}</div>
+            {a.note && <div style={{ fontSize: 14, lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{a.note}</div>}
+            {a.img && <img src={a.img} alt="" style={{ width: "100%", borderRadius: 12, marginTop: 8 }} />}
+            {a.ctx && a.ctx.length > 0 && <div style={{ marginTop: 8, borderTop: "1px solid var(--line)", paddingTop: 8 }}><div className="sm">سياق المحادثة:</div>{a.ctx.map((c, i) => <div key={i} className="sm"><b>{c.n}:</b> {c.t}</div>)}</div>}
+            <div className="row" style={{ marginTop: 10 }}>{a.status !== "resolved" && <button className="btn2" style={{ flex: 1 }} onClick={() => resolveAb(a)}>تمت المعالجة</button>}<button className="btn2 danger" onClick={() => delAb(a)} aria-label="حذف"><Ico n="trash" s={16} /></button></div>
+          </div>)}
+          <div className="sec">البلاغات ({reported.length})</div>
+          {reported.length === 0 && <div className="card sm empty">لا توجد بلاغات</div>}
+          {reported.map(({ c, x }) => (
+            <div className="card row" key={c.id + xid(x)} style={{ justifyContent: "space-between" }}>
+              <div><b>{x.name}</b><div className="sm">@{c.handle}</div></div>
+              <button className="btn2" style={{ color: "#FF5C5C" }} onClick={() => penalize(c, x)}>خصم 100 + إنذار</button>
+            </div>
+          ))}
+          <button className="btn2" style={{ width: "100%", margin: "4px 0" }} onClick={() => ask("تنظيف البيانات القديمة", "سيتم إخفاء البريد الإلكتروني من الحملات القديمة. يُنفَّذ مرة واحدة.", scrub, "تنظيف")}>إخفاء البريد من الحملات القديمة</button>
+          <div className="sec">الأعضاء ({others.length})</div>
+          {others.map(m => <MemberRow key={m.email} m={m} adjust={adjust} remove={remove} setPost={setPost} />)}
+        </>}
+      </div>
+
+      <div className="nav">
+        {tabs.map(([id, ic, label]) => (
+          <button key={id} className={"nb" + (tab === id ? " on" : "")} onClick={() => setTab(id)}><span className="ic" style={{ position: "relative" }}><Ico n={ic} s={21} />{id === "community" && unreadAny && <i className="dot" style={{ top: -3, minWidth: 10, height: 10 }} />}</span><span>{label}</span></button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
